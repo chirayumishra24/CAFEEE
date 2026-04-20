@@ -1,0 +1,1025 @@
+<div>
+    <div>
+        <div>
+            <div>
+                <div>
+                    <div>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/gif1.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+        width: 100%;
+    }
+
+    /* REDUCED PADDING & MARGIN IN CONTENT CARDS */
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 0.5rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    .media-wrapper {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid rgba(180, 140, 80, 0.35);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .media-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* FONT SIZES – CONSISTENT WITH PREVIOUS CHAPTERS */
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    .content-card h2,
+    .content-card h3 {
+        font-size: clamp(20px, 3vw, 30px) !important;
+    }
+
+    p,
+    li,
+    ul,
+    ol,
+    div {
+        font-size: clamp(14px, 1.6vw, 16px) !important;
+        line-height: 1.8 !important;
+    }
+
+    /* SUBTITLE IN HEADER – 22PX */
+    .header-subtitle {
+        font-size: clamp(16px, 2.2vw, 22px) !important;
+    }
+
+    /* NO BOLD – ONLY LIGHT EMPHASIS */
+    * {
+        font-weight: normal !important;
+    }
+
+    strong {
+        font-weight: 500 !important;
+    }
+
+    /* AUDIO CONTAINER – UNTOUCHED */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    audio::-webkit-media-controls-panel {
+        background-color: #E6E6FA;
+        border-radius: 12px;
+    }
+
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-timeline,
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display,
+    audio::-webkit-media-controls-volume-slider {
+        filter: hue-rotate(240deg) saturate(1.2);
+    }
+
+    /* REDUCED SVG SIZES IN ACTIVITY */
+    .activity-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .key-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .key-unlocked {
+        width: 56px;
+        height: 56px;
+    }
+
+    /* NEGOTIATION SECTION – IMAGE IN BOTTOM RIGHT CORNER */
+    .negotiation-wrapper {
+        position: relative;
+    }
+
+    .negotiation-image {
+        position: absolute;
+        bottom: 2rem;
+        right: 2rem;
+        width: 320px;
+        border-radius: 1.6rem;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+
+        .negotiation-image {
+            position: static;
+            width: 100%;
+            margin-top: 2rem;
+        }
+    }
+
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+        margin: 0 auto;
+        display: block;
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+<!-- FULLSCREEN BUTTON -->
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+<!-- BACK TO TOP BUTTON -->
+
+<div id="backToTopBtn" style="display: flex;"><svg fill="none" stroke="currentColor" stroke-width="3"
+        viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar" style="transform: scaleY(0.0883297);">&nbsp;</div>
+</div>
+
+<header><img alt="Finding the Perfect Location" src="/s/articles/6931543fe4ce2a29a7e10c11/images/tudung.jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6">Module 3 &middot; Cafe
+            Foundations</div>
+
+        <h1 class="leading-tight">Chapter 3 &ndash; <span class="text-amber-200">Finding the Perfect<br />
+                Location</span><br />
+            <span class="header-subtitle">50% of Your Success Happens Here</span>
+        </h1>
+    </div>
+</header>
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script><!-- AUDIO – UNTOUCHED -->
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe3.3.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-16">
+    <div class="max-w-6xl mx-auto px-6 space-y-12"><!-- HERO IMAGE -->
+        <section class="reveal">
+            <div class="max-w-5xl mx-auto">
+                <div class="content-card !p-0 overflow-hidden">
+                    <div class="media-wrapper"><img alt="Perfect Location"
+                            src="/s/articles/693a4c6d0e8fbf6b2163e290/images/Airbrush-IMAGE-ENHANCER-1765430248450-1765430248450.jpg" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- INTRO -->
+
+        <section class="reveal content-card text-center">
+            <div class="space-y-8">
+                <h2 class="mb-8">Location = 50% of Your Success</h2>
+
+                <p class="text-2xl max-w-5xl mx-auto">Location can make or break your cafe business in India. Experts
+                    say it determines up to <strong>50% of your success factors</strong>.<br />
+                    If you&rsquo;re wondering how to start a cafe business in India, the next big step after finalizing
+                    your business concept is learning how to pick the perfect spot for your cafe.</p>
+            </div>
+        </section>
+        <!-- HIGH-TRAFFIC VS NEIGHBORHOOD -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">1. High-Traffic vs. Neighborhood Locations</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Cafes typically come in two flavors: <strong>destination</strong> and
+                <strong>convenience</strong> spots.<br />
+                <br />
+                Convenience cafes do well in busy areas where customers need quick service during their day. These spots
+                need to be close to major transit points, commercial areas, or schools.<br />
+                <br />
+                Destination cafes are different &mdash; people make special trips to enjoy their unique atmosphere.
+                These places need cozy seating and longer hours so customers can stay a while.<br />
+                <br />
+                Spots near colleges, parks, student housing, or office complexes naturally pull in more people. Ground
+                floor cafes get better visibility and are easier to access than those upstairs.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-10 mt-10">
+                <div class="bg-gradient-to-br from-amber-600 to-orange-700 text-white rounded-3xl p-10 shadow-2xl">
+                    <h3 class="text-3xl mb-6">High-Traffic (Grab &amp; Go)</h3>
+
+                    <p>Offices &bull; Colleges &bull; Hospitals &bull; Malls &bull; Transit hubs</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-teal-600 to-cyan-700 text-white rounded-3xl p-10 shadow-2xl">
+                    <h3 class="text-3xl mb-6">Neighborhood (Destination)</h3>
+
+                    <p>Residential areas &bull; Parks &bull; Co-working zones &bull; Quiet lanes</p>
+                </div>
+            </div>
+
+            <p class="mt-10 italic text-amber-900">Ground floor &gt; 1st floor &gt; 2nd floor<br />
+                Visibility + easy access = 2&times; footfall</p>
+        </section>
+        <!-- RENTAL COSTS -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">2. Rental Costs Across Indian Cities (2025)</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Rent prices swing wildly based on location, size, and property type.
+                Commercial cafe spaces in big cities usually cost between Rs. 10,000 to Rs. 40,000 per month. Prime
+                spots in city high-streets cost even more. Many cafe owners find better deals in up-and-coming
+                neighborhoods where rents stay low but growth looks promising.</p>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-gradient-to-br from-amber-600 to-orange-600 text-white rounded-3xl p-8 shadow-2xl">
+                    <p class="text-5xl md:text-6xl">₹80&ndash;300</p>
+
+                    <p class="text-xl mt-2">/sq.ft. &ndash; Tier-1 High Street</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-amber-500 to-yellow-500 text-white rounded-3xl p-8 shadow-2xl">
+                    <p class="text-5xl md:text-6xl">₹40&ndash;120</p>
+
+                    <p class="text-xl mt-2">/sq.ft. &ndash; Malls &amp; Premium</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-600 to-red-600 text-white rounded-3xl p-8 shadow-2xl">
+                    <p class="text-5xl md:text-6xl">₹25&ndash;80</p>
+
+                    <p class="text-xl mt-2">/sq.ft. &ndash; Tier-2/3 &amp; Upcoming</p>
+                </div>
+            </div>
+        </section>
+        <!-- SPACE REQUIREMENTS -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">3. Space Requirements Based on Cafe Type</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Your cafe&rsquo;s concept shapes how much space you&rsquo;ll need. Basic
+                operations need about <strong>10&ndash;12 square feet per person</strong>. A typical cafe layout puts
+                <strong>60% of space into dining areas</strong> and saves <strong>40% for kitchen, storage, and
+                    operations</strong>.</p>
+
+            <div class="grid md:grid-cols-2 gap-10 text-left max-w-5xl mx-auto">
+                <ul class="space-y-6">
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <rect height="16" rx="2" width="18" x="3" y="4"></rect>
+                        </svg><strong>60%</strong> Dining area</li>
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M12 2v20"></path>
+                        </svg><strong>40%</strong> Kitchen + storage</li>
+                </ul>
+
+                <ul class="space-y-5">
+                    <li>&bull; 60&times;60 cm &rarr; 2-seater</li>
+                    <li>&bull; 75&times;105 cm &rarr; 4-seater</li>
+                    <li>&bull; 60&ndash;100 cm gap between tables</li>
+                    <li>&bull; Room for counter, service area, and customer lines</li>
+                </ul>
+            </div>
+
+            <p class="mt-10 italic text-amber-900">10&ndash;12 sq.ft. per customer (Indian standard)</p>
+        </section>
+        <!-- LEASE NEGOTIATION – IMAGE IN BOTTOM RIGHT CORNER -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">4. Negotiating Favorable Lease Terms</h2>
+
+            <div class="negotiation-wrapper">
+                <p class="mb-8">Read your lease terms carefully before signing anything. Start with shorter leases
+                    (1&ndash;2 years) that include renewal options to lower your risk. Ask for a competitor clause so
+                    your landlord can&rsquo;t rent nearby spaces to similar businesses.</p>
+
+                <p class="mb-10">Build your bargaining power by asking for perks like building upgrades or 2&ndash;3
+                    months of free rent during renovations. Set clear limits on rent increases and spell out who handles
+                    maintenance costs. Let a commercial real estate lawyer look over your lease agreement to protect
+                    your interests.</p>
+
+                <ul class="space-y-8 text-left max-w-4xl mx-auto">
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>1&ndash;2 year lease + renewal option</li>
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>Competitor exclusivity clause</li>
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>2&ndash;3 months rent-free fit-out period</li>
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>Cap rent hike at 5&ndash;8%/year</li>
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>Always get a lawyer to review</li>
+                </ul>
+                <img alt="Lease Negotiation" class="negotiation-image"
+                    src="/s/articles/693ff0ab4849ab32024061f7/images/Gemini_Generated_Image_g4b1bbg4b1bbg4b1.png" />
+            </div>
+        </section>
+        <!-- ORIGINAL GAMIFIED ACTIVITY – ADDED DESCRIPTION -->
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 to-orange-50">
+            <div class="text-center space-y-8">
+                <h2 class="text-5xl md:text-6xl text-amber-900">Chapter Activity: Unlock Your Dream Location!</h2>
+
+                <p class="text-3xl md:text-4xl text-amber-800 mb-4 px-6">Answer 6 quick questions to collect golden keys
+                    and unlock your perfect spot!</p>
+
+                <p class="text-lg md:text-xl max-w-4xl mx-auto text-amber-900 italic mb-12 px-6">Test your knowledge
+                    from this chapter! Each correct answer earns you a golden key. Collect all 6 to reveal your ideal
+                    cafe location and celebrate with confetti! Click on the below cards to get the options of the
+                    question written in the card.</p>
+                <!-- Keys Counter -->
+
+                <div class="mb-12">
+                    <p class="text-3xl text-amber-900 mb-6">Golden Keys Collected:</p>
+
+                    <div class="flex justify-center gap-6 flex-wrap">
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="1"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v8m-4-4h8"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="2"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v8m-4-4h8"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="3"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v8m-4-4h8"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="4"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v8m-4-4h8"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="5"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v8m-4-4h8"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="6"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v8m-4-4h8"></path>
+                            </svg></div>
+                    </div>
+                </div>
+                <!-- Question Cards -->
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(1)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path d="M12 2L2 12h3v8h14v-8h3z"></path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Best location type for quick coffee?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(2)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Best floor for maximum footfall?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(3)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Ideal size per customer?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(4)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 8v4l3 3"></path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">What % of space for dining?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(5)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path d="M9 19l-7-7 7-7M21 19l-7-7 7-7"></path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Best lease length to start?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(6)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Key negotiation perk?</p>
+                    </div>
+                </div>
+                <!-- Question Modal -->
+
+                <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden" id="questionModal">
+                    <div class="bg-white rounded-4xl p-12 max-w-3xl text-center shadow-2xl mx-4">
+                        <h3 class="text-4xl text-amber-900 mb-8" id="questionText">&nbsp;</h3>
+
+                        <div class="grid grid-cols-1 gap-6" id="options">&nbsp;</div>
+                        <button class="mt-10 px-14 py-4 bg-gray-600 hover:bg-gray-700 text-white text-xl rounded-2xl"
+                            onclick="document.getElementById('questionModal').classList.add('hidden')">Close</button>
+                    </div>
+                </div>
+                <!-- CONGRATULATIONS POPUP -->
+
+                <div class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 hidden" id="congratsModal">
+                    <div class="bg-white rounded-4xl p-16 text-center shadow-2xl relative">
+                        <h2 class="text-6xl text-amber-900 mb-6">CONGRATULATIONS!</h2>
+                        <!-- TROPHY (SINGLE, FIXED, INLINE) -->
+
+                        <div class="flex justify-center my-6"><svg aria-hidden="true" class="w-32 h-32 drop-shadow-xl"
+                                viewbox="0 0 512 512">
+                                <path
+                                    d="M128 32h256v64h64v96c0 70.7-57.3 128-128 128h-16c-9.4 18.8-25.6 34.9-44.6 44.2V400h96v48H160v-48h96V364.2c-19-9.3-35.2-25.4-44.6-44.2h-16c-70.7 0-128-57.3-128-128V96h64V32z"
+                                    fill="#f5c542"></path>
+                            </svg></div>
+
+                        <p class="text-3xl mb-10">You found the perfect location for your dream cafe!</p>
+                        <button class="px-20 py-6 bg-gradient-to-r from-amber-600 to-red-600
+         hover:from-amber-700 hover:to-red-700
+         text-white text-3xl rounded-3xl shadow-2xl transition"
+                            onclick="document.getElementById('congratsModal').classList.add('hidden')">Let&rsquo;s
+                            Launch!</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        }
+    };
+    // ORIGINAL GAMIFIED ACTIVITY – REDUCED SVG & FONT SIZES
+    let keysCollected = 0;
+    const totalKeys = 6;
+    const questions = [
+        { q: "Best location type for quick coffee sales?", a: "High-traffic commercial area", wrong: ["Quiet residential", "Inside a mall basement", "Top floor office"] },
+        { q: "Which floor gets maximum footfall?", a: "Ground floor", wrong: ["1st floor", "2nd floor", "Basement"] },
+        { q: "Ideal space per customer in India?", a: "10–12 sq.ft.", wrong: ["5–7 sq.ft.", "20+ sq.ft.", "No standard"] },
+        { q: "What percentage of space for dining area?", a: "60%", wrong: ["30%", "80%", "50%"] },
+        { q: "Best lease length to start with?", a: "1–2 years with renewal option", wrong: ["5-year lock-in", "10-year lease", "Month-to-month"] },
+        { q: "Most powerful negotiation perk?", a: "2–3 months rent-free fit-out", wrong: ["Free Wi-Fi", "Free furniture", "Free parking"] }
+    ];
+    function showQuestion(num) {
+        const q = questions[num - 1];
+        document.getElementById('questionText').textContent = q.q;
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+        const all = [q.a, ...q.wrong].sort(() => Math.random() - 0.5);
+        all.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = "block w-full py-4 px-6 bg-amber-100 hover:bg-amber-200 text-xl rounded-2xl mb-4 transition";
+            btn.textContent = opt;
+            btn.onclick = () => {
+                if (opt === q.a) correctAnswer(num);
+                else alert("Wrong! Try again!");
+                document.getElementById('questionModal').classList.add('hidden');
+            };
+            optionsDiv.appendChild(btn);
+        });
+        document.getElementById('questionModal').classList.remove('hidden');
+    }
+    function correctAnswer(num) {
+        keysCollected++;
+        const key = document.querySelector(`.key[data-key="${num}"]`);
+        key.innerHTML = `<svg class="key-unlocked text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 12h3v8h14v-8h3z"></path></svg>`;
+        key.classList.add('bg-yellow-400', 'animate-pulse');
+        confetti({ particleCount: 300, spread: 100 });
+        if (keysCollected === totalKeys) {
+            setTimeout(() => {
+                document.getElementById('congratsModal').classList.remove('hidden');
+                confetti({ particleCount: 2500, spread: 180, origin: { y: 0.5 } });
+            }, 800);
+        }
+    }
+</script>
+
+<!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector('.zoom-img');
+
+    document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+        if(!img.closest('button') && !img.closest('.flip-card')) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zoomImg.src = img.src;
+                overlay.classList.add('active');
+            });
+        }
+    });
+
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.position = 'absolute';
+        iframe.style.top = '0';
+        iframe.style.left = '0';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.margin = 'auto';
+    });
+    document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+        wrapper.style.margin = '0 auto';
+        wrapper.style.display = 'block';
+    });
+});
+</script>

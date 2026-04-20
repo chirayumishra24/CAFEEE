@@ -1,0 +1,961 @@
+<div>
+    <div>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/gif1.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+        width: 100%;
+    }
+
+    /* CONTENT CARDS */
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 0.5rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    .content-card>*:last-child,
+    .content-card>div:last-child>*:last-child,
+    .content-card>p:last-child,
+    .content-card>ul:last-child,
+    .content-card>ol:last-child,
+    .content-card>.grid:last-child {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .media-wrapper {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid rgba(180, 140, 80, 0.35);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        max-width: 900px;
+        /* Reduced width */
+        margin: 2rem auto;
+    }
+
+    .media-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    .content-card h2,
+    .content-card h3 {
+        font-size: clamp(20px, 3vw, 30px) !important;
+    }
+
+    p,
+    li,
+    ul,
+    ol,
+    div {
+        font-size: clamp(14px, 1.6vw, 16px) !important;
+        line-height: 1.8 !important;
+    }
+
+    .header-subtitle {
+        font-size: clamp(16px, 2.2vw, 22px) !important;
+    }
+
+    * {
+        font-weight: normal !important;
+    }
+
+    strong {
+        font-weight: 500 !important;
+    }
+
+    main {
+        padding-bottom: 4rem !important;
+    }
+
+    /* REDUCED & IMPROVED FLIP CARDS */
+    .flip-card {
+        perspective: 1500px;
+        height: 340px;
+        /* Reduced height */
+        cursor: pointer;
+    }
+
+    .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        transform-style: preserve-3d;
+        border-radius: 2rem;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .flip-card:hover .flip-card-inner,
+    .flip-card.active .flip-card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .flip-card-front {
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+        color: white;
+    }
+
+    .flip-card-back {
+        background: linear-gradient(135deg, #7c2d12, #451a03);
+        color: white;
+        transform: rotateY(180deg);
+    }
+
+    .flip-card-front svg {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 1rem;
+    }
+
+    .flip-card-front p {
+        font-size: 22px;
+        line-height: 1.4;
+    }
+
+    .flip-card-back p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    /* IMPROVED KEY TAKEAWAYS – COMPACT & CENTERED */
+    .takeaway-card {
+        background: linear-gradient(135deg, var(--tw-gradient-stops));
+        border-radius: 2rem;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        height: 180px;
+        /* Reduced height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .takeaway-card p {
+        font-size: 20px;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    /* AUDIO CONTAINER */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+        margin: 0 auto;
+        display: block;
+    }
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+        #gustoraFullscreenBtn {
+            width: 48px;
+            height: 48px;
+            top: 12px;
+            right: 12px;
+        }
+        #gustoraFullscreenBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #backToTopBtn {
+            width: 44px;
+            height: 44px;
+            bottom: 16px;
+            right: 16px;
+        }
+        #backToTopBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #progress-container {
+            width: 10px;
+            right: 6px;
+            height: 28vh;
+        }
+        header {
+            min-height: 45vh;
+        }
+        .content-card {
+            border-radius: 1.2rem;
+            margin: 0 auto;
+        }
+        .content-card::before {
+            border-radius: 1.2rem;
+        }
+        
+        .media-wrapper {
+            border-radius: 0.8rem;
+        }
+    }
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+
+<div id="backToTopBtn"><svg fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar">&nbsp;</div>
+</div>
+
+<header><img alt="Customer Service" src="/s/articles/6931543fe4ce2a29a7e10c11/images/rererer.jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6">Module 4 &middot; Cafe Operations
+            Mastery</div>
+
+        <h1 class="leading-tight">Chapter 1 &ndash; <span class="text-amber-200">Customer Service:<br />
+                Why it Matters</span></h1>
+    </div>
+</header>
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script>
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe4.1.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-16">
+    <div class="max-w-6xl mx-auto px-6 space-y-12">
+        <section class="reveal">
+            <div class="content-card text-center">
+                <div class="space-y-8">
+                    <h2 class="mb-8">The Heart of Every Great Cafe</h2>
+
+                    <div class="media-wrapper"><img alt="Customer Service"
+                            src="/s/articles/693a79f753c8af176cb7f80d/images/Airbrush-IMAGE-ENHANCER-1765439968214-1765439968214.png" />
+                    </div>
+
+                    <p class="text-2xl max-w-5xl mx-auto">Customer service 101 is about making every guest feel heard,
+                        respected, and eager to return to the caf&eacute;. Role-playing helps staff practise real
+                        situations so they handle compliments, complaints, and tricky customers confidently.</p>
+
+                    <div class="mt-12 max-w-5xl mx-auto"><iframe allowtransparency="true"
+                            class="w-full rounded-3xl shadow-2xl" height="857" scrolling="no"
+                            src="https://www.instagram.com/p/DPdyf0uCPPY/embed"></iframe></div>
+                </div>
+            </div>
+        </section>
+        <!-- WHY CUSTOMER SERVICE MATTERS – SMALLER FLIP CARDS -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">Why Customer Service Matters</h2>
+
+            <div class="grid md:grid-cols-2 gap-10 mt-10 max-w-4xl mx-auto">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front"><svg class="w-20 h-20 mb-6" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            </svg>
+
+                            <p>Turns visitors into loyal regulars</p>
+                        </div>
+
+                        <div class="flip-card-back">
+                            <p>Good service turns first-time visitors into loyal regulars, which directly boosts revenue
+                                and word-of-mouth marketing for a caf&eacute;.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front"><svg class="w-20 h-20 mb-6" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+
+                            <p>Your real competitive advantage</p>
+                        </div>
+
+                        <div class="flip-card-back">
+                            <p>In a competitive coffee market, friendly, fast, and consistent service is often the main
+                                reason customers choose one caf&eacute; over another.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- KEY TAKEAWAYS – COMPACT CARDS -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">Key Takeaways</h2>
+
+            <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-8 mt-10">
+                <div class="takeaway-card from-amber-600 to-orange-700 text-white">
+                    <p>Attentive &amp; proactive staff</p>
+                </div>
+
+                <div class="takeaway-card from-purple-600 to-pink-700 text-white">
+                    <p>Use digital tools &amp; apps</p>
+                </div>
+
+                <div class="takeaway-card from-teal-500 to-cyan-600 text-white">
+                    <p>Train &amp; empower staff</p>
+                </div>
+
+                <div class="takeaway-card from-red-600 to-pink-700 text-white">
+                    <p>Resolve issues fast</p>
+                </div>
+
+                <div class="takeaway-card from-indigo-600 to-blue-700 text-white">
+                    <p>Collect &amp; act on feedback</p>
+                </div>
+            </div>
+        </section>
+        <!-- ROLE-PLAYING & FEEDBACK -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">Role-playing Ideas</h2>
+
+            <ul class="space-y-6 text-left max-w-5xl mx-auto">
+                <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                        stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>Practice common scenarios: wrong order, delayed food, cold coffee, special dietary request, or
+                    a noisy table complaint.</li>
+                <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                        stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>In pairs, one plays customer, one plays staff &mdash; then switch roles.</li>
+            </ul>
+
+            <h2 class="mt-12 mb-10">Handling Customer Feedback</h2>
+
+            <ul class="space-y-6 text-left max-w-5xl mx-auto">
+                <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                        stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>Teach the 4-step method: <strong>Listen &rarr; Apologise &rarr; Fix &rarr; Follow-up</strong>
+                </li>
+                <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                        stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>Use role-play feedback to discuss what made the customer feel respected</li>
+            </ul>
+        </section>
+        <!-- ACTIVITY – LIVE COMPLAINT RESOLVER (unchanged) -->
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 via-orange-50 to-pink-50">
+            <div class="text-center space-y-8">
+                <h2 class="text-5xl text-amber-900">Chapter Activity</h2>
+
+                <p class="text-4xl text-amber-800">Live Complaint Resolver</p>
+
+                <p class="text-2xl max-w-5xl mx-auto">A real customer just complained &mdash; type your reply using the
+                    4-step method!</p>
+
+                <div class="max-w-5xl mx-auto">
+                    <div class="bg-white rounded-4xl p-12 shadow-2xl border-4 border-amber-400">
+                        <div class="flex items-center gap-8 mb-10"><svg class="w-24 h-24 text-red-600" fill="none"
+                                stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v4m0 4h.01"></path>
+                            </svg>
+
+                            <p class="text-3xl text-red-700">&ldquo;My cappuccino is cold and tastes burnt!&rdquo;</p>
+                        </div>
+                        <textarea
+                            class="w-full p-8 text-xl rounded-3xl border-4 border-amber-400 focus:border-amber-600 focus:outline-none shadow-inner resize-none"
+                            id="response"
+                            placeholder="Write your reply here using Listen → Apologise → Fix → Follow-up..."
+                            rows="6"></textarea><button
+                            class="mt-10 px-24 py-5 bg-gradient-to-r from-amber-600 to-red-600 hover:from-amber-700 hover:to-red-700 text-white text-2xl font-black rounded-full shadow-2xl hover:scale-110 transition"
+                            id="checkBtn">Submit Response</button>
+                    </div>
+                </div>
+
+                <div class="fixed inset-0 bg-black/95 flex items-center justify-center z-50 hidden" id="aiModal">
+                    <div class="bg-white rounded-4xl p-16 max-w-4xl text-center shadow-2xl">
+                        <h3 class="text-5xl text-amber-900 mb-8">AI Review</h3>
+
+                        <div class="text-2xl space-y-6" id="aiFeedback">&nbsp;</div>
+                        <button
+                            class="mt-10 px-20 py-5 bg-gradient-to-r from-amber-600 to-red-600 text-white text-2xl font-black rounded-3xl"
+                            onclick="document.getElementById('aiModal').classList.add('hidden')">Close</button>
+                    </div>
+                </div>
+
+                <div class="fixed inset-0 bg-black/95 flex items-center justify-center z-50 hidden" id="winModal">
+                    <div class="bg-white rounded-4xl p-24 max-w-5xl text-center shadow-2xl"><svg
+                            class="w-48 h-48 mx-auto mb-10 text-yellow-500" fill="gold" viewbox="0 0 24 24">
+                            <path d="M12 2l3.8 2.5 2.7.4-2 .9.5 2.7-2.3-1.7L12 9l-2.7 1.7.5-2.7-2-.9 2.7-.4L12 2z">
+                            </path>
+                        </svg>
+
+                        <h2 class="text-6xl text-amber-900 mb-8">SERVICE SUPERSTAR!</h2>
+
+                        <p class="text-4xl mb-12">You just turned a complaint into loyalty!</p>
+                        <button
+                            class="px-24 py-8 bg-gradient-to-r from-amber-600 to-red-600 hover:from-amber-700 hover:to-red-700 text-white text-3xl font-black rounded-3xl shadow-2xl hover:scale-110 transition"
+                            onclick="document.getElementById('winModal').classList.add('hidden')">Keep Shining!</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        }
+    };
+
+    // FLIP CARDS – CLICK TO FLIP
+    document.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', () => card.classList.toggle('active'));
+    });
+
+    // LIVE COMPLAINT RESOLVER ACTIVITY
+    document.getElementById('checkBtn').addEventListener('click', () => {
+        const response = document.getElementById('response').value.toLowerCase();
+        const listen = /listen|understand|hear|sorry to hear|what happened/i.test(response);
+        const apologise = /sorry|apologise|regret|my apologies/i.test(response);
+        const fix = /new|fresh|remake|replace|on the house|free|right away/i.test(response);
+        const follow = /thank|appreciate|hope|welcome back|next time|see you/i.test(response);
+        const score = (listen ? 1 : 0) + (apologise ? 1 : 0) + (fix ? 1 : 0) + (follow ? 1 : 0);
+        if (response.length > 40 && score === 4) {
+            document.getElementById('aiFeedback').innerHTML = `
+        <p class="text-green-600 text-4xl mb-6">Perfect Response! 100%</p>
+        <p class="text-2xl">✓ You listened<br>✓ You apologised<br>✓ You offered a fix<br>✓ You ended positively</p>
+      `;
+            document.getElementById('aiModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('aiModal').classList.add('hidden');
+                document.getElementById('winModal').classList.remove('hidden');
+                confetti({ particleCount: 2000, spread: 180, origin: { y: 0.5 } });
+            }, 3000);
+        } else {
+            const missing = [];
+            if (!listen) missing.push("Listen & empathise");
+            if (!apologise) missing.push("Apologise sincerely");
+            if (!fix) missing.push("Offer a fix");
+            if (!follow) missing.push("End positively");
+            document.getElementById('aiFeedback').innerHTML = `
+        <p class="text-red-600 text-4xl mb-6">Score: ${score * 25}%</p>
+        <p class="text-2xl">You missed:</p>
+        <p class="text-2xl text-amber-700 mt-4">${missing.join('<br>')}</p>
+        <p class="text-2xl mt-8">Try again!</p>
+      `;
+            document.getElementById('aiModal').classList.remove('hidden');
+        }
+    });
+</script>
+
+<!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Lightbox for Images
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector('.zoom-img');
+
+    document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+        // Prevent click events on buttons that contain images
+        if(!img.closest('button') && !img.closest('.flip-card')) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zoomImg.src = img.src;
+                overlay.classList.add('active');
+            });
+        }
+    });
+
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    // 2. Force iframe centering fixes dynamically (Backup for CSS)
+    document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.position = 'absolute';
+        iframe.style.top = '0';
+        iframe.style.left = '0';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.margin = 'auto';
+    });
+    document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+        wrapper.style.margin = '0 auto';
+        wrapper.style.display = 'block';
+    });
+});
+</script>

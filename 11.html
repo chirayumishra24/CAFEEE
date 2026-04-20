@@ -1,0 +1,1125 @@
+<div>
+    <div>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/gif1.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+        width: 100%;
+    }
+
+    /* CONTENT CARDS */
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 0.5rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    .media-wrapper {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid rgba(180, 140, 80, 0.35);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        max-width: 1000px;
+        margin: 2rem auto;
+    }
+
+    .media-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* ACTIVITY SIMULATOR – REDUCED FONT SIZES */
+    .simulator-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 2rem auto;
+        max-width: 500px;
+    }
+
+    .phone-simulator {
+        max-width: 380px;
+        background: #111;
+        border-radius: 52px;
+        padding: 14px;
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+        position: relative;
+    }
+
+    .phone-simulator::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 170px;
+        height: 30px;
+        background: #111;
+        border-radius: 0 0 24px 24px;
+    }
+
+    .phone-screen {
+        background: #f9f9f9;
+        border-radius: 36px;
+        padding: 40px 20px 30px;
+        height: 680px;
+        overflow: hidden;
+        box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.15);
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        transition: background-image 1s ease-in-out;
+    }
+
+    .sim-header {
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        margin-bottom: 20px;
+        z-index: 2;
+        position: relative;
+    }
+
+    .sim-level {
+        display: none;
+        position: relative;
+        z-index: 2;
+    }
+
+    .sim-level.active {
+        display: block;
+        animation: fadeIn 0.8s ease;
+    }
+
+    .sim-question {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 28px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        border: 3px solid #f59e0b;
+        backdrop-filter: blur(10px);
+    }
+
+    .sim-question p {
+        font-size: 18px !important;
+        margin-bottom: 16px;
+        color: #333;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .sim-select {
+        width: 100%;
+        padding: 14px;
+        font-size: 17px;
+        border: 2px solid #d97706;
+        border-radius: 18px;
+        background: white;
+    }
+
+    .sim-next-btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 20px;
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+        border: none;
+        border-radius: 999px;
+        margin-top: 20px;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(217, 119, 6, 0.4);
+    }
+
+    .sim-next-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 40px rgba(217, 119, 6, 0.5);
+    }
+
+    .sim-complete {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 28px;
+        backdrop-filter: blur(10px);
+    }
+
+    .sim-complete h3 {
+        font-size: 28px;
+        color: #d97706;
+        margin-bottom: 16px;
+    }
+
+    .sim-complete #finalScore {
+        font-size: 60px;
+        color: #f59e0b;
+        font-weight: bold;
+        margin: 16px 0;
+    }
+
+    .sim-complete p {
+        font-size: 18px !important;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* AUDIO CONTAINER */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    .header-subtitle {
+        font-size: clamp(16px, 2.2vw, 22px) !important;
+    }
+
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+        margin: 0 auto;
+        display: block;
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+        #gustoraFullscreenBtn {
+            width: 48px;
+            height: 48px;
+            top: 12px;
+            right: 12px;
+        }
+        #gustoraFullscreenBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #backToTopBtn {
+            width: 44px;
+            height: 44px;
+            bottom: 16px;
+            right: 16px;
+        }
+        #backToTopBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #progress-container {
+            width: 10px;
+            right: 6px;
+            height: 28vh;
+        }
+        header {
+            min-height: 45vh;
+        }
+        .content-card {
+            border-radius: 1.2rem;
+            margin: 0 auto;
+        }
+        .content-card::before {
+            border-radius: 1.2rem;
+        }
+        .video-wrapper {
+            border-radius: 1rem;
+            border-width: 3px;
+        }
+        .media-wrapper {
+            border-radius: 0.8rem;
+        }
+    }
+
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+
+<div id="backToTopBtn"><svg fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar">&nbsp;</div>
+</div>
+
+<header><img alt="Delivery Apps"
+        src="/s/articles/6931543fe4ce2a29a7e10c11/images/Cup Of Latte On Wooden Table, Coffee Picture Aesthetic, Coffee Powerpoint, Coffee Background Image And Wallpaper for Free Download.jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6">Module 3 &middot; Cafe
+            Foundations</div>
+
+        <h1 class="leading-tight">Chapter 5 &ndash; <span class="text-amber-200">Get Your Cafe Live<br />
+                on Delivery Apps</span><br />
+            <span class="header-subtitle">60&ndash;70% of Urban Revenue Starts Here</span>
+        </h1>
+    </div>
+</header>
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script>
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe3.5.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-16">
+    <div class="max-w-6xl mx-auto px-6 space-y-12">
+        <section class="reveal">
+            <div class="content-card text-center">
+                <div class="space-y-8">
+                    <h2 class="mb-8">60&ndash;70% of Urban Cafe Revenue</h2>
+
+                    <div class="media-wrapper"><img alt="Delivery Apps"
+                            src="/s/articles/69365c8bdf618011ac567da9/images/Gemini_Generated_Image_4dcup94dcup94dcu.png" />
+                    </div>
+
+                    <p class="text-2xl max-w-5xl mx-auto">In 2025, delivery apps are not optional &mdash; they are
+                        <strong>60&ndash;70% of urban cafe revenue</strong>.<br />
+                        Let&rsquo;s get your cafe live on Zomato &amp; Swiggy the right way.</p>
+
+                    <div class="mt-12 max-w-5xl mx-auto"><iframe
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen="" class="yt-standard w-full rounded-3xl shadow-2xl" height="520"
+                            src="https://www.youtube.com/embed/FnXXNHpYpL8?rel=0&amp;start=0&amp;end=189"
+                            title="How to onboard your restaurant on Zomato"></iframe></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">1. What are food delivery apps?</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Zomato and Swiggy are platforms that connect customers, restaurants, and
+                delivery partners using a mobile app or website.<br />
+                <br />
+                They earn money mainly through commission on each order from restaurants, delivery fees from customers,
+                and extra income from ads and promotions on the app.
+            </p>
+
+            <div class="media-wrapper"><img alt="What are delivery apps"
+                    src="/s/articles/693a4c6d0e8fbf6b2163e290/images/Airbrush-IMAGE-ENHANCER-1765431151408-1765431151408.png" />
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">2. Key players in the delivery ecosystem</h2>
+
+            <div class="grid md:grid-cols-3 gap-10 mt-10">
+                <div class="bg-gradient-to-br from-amber-600 to-orange-600 text-white rounded-4xl p-10 shadow-2xl"><svg
+                        class="w-20 h-20 mx-auto mb-6" fill="none" stroke="currentColor" stroke-width="2"
+                        viewbox="0 0 24 24">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                    </svg>
+
+                    <h3 class="text-3xl mb-4">Customer</h3>
+
+                    <p>Browses on Zomato/Swiggy, chooses a restaurant, places and pays for an order.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-teal-600 to-cyan-700 text-white rounded-4xl p-10 shadow-2xl"><svg
+                        class="w-20 h-20 mx-auto mb-6" fill="none" stroke="currentColor" stroke-width="2"
+                        viewbox="0 0 24 24">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+
+                    <h3 class="text-3xl mb-4">Restaurant/Cafe</h3>
+
+                    <p>Prepares food, maintains menu, pricing, packaging, hygiene, and handles order acceptance and
+                        timing.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-600 to-red-600 text-white rounded-4xl p-10 shadow-2xl"><svg
+                        class="w-20 h-20 mx-auto mb-6" fill="none" stroke="currentColor" stroke-width="2"
+                        viewbox="0 0 24 24">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    </svg>
+
+                    <h3 class="text-3xl mb-4">Delivery Partner</h3>
+
+                    <p>Picks up the order from the restaurant and delivers it to the customer using location and
+                        navigation tools.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">3. How the delivery flow works</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">The customer places an order on the app, the restaurant accepts, prepares
+                the food, and updates status to &ldquo;ready for pickup&rdquo;.<br />
+                <br />
+                A delivery partner is assigned, collects the order, and delivers it to the customer, with live order
+                tracking visible on the app.
+            </p>
+
+            <div class="media-wrapper"><img alt="Delivery Flow"
+                    src="https://images.unsplash.com/photo-1587574293340-e0011c4e8ecf?w=1200&amp;q=80" /></div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">4. Requirements before listing on apps</h2>
+
+            <div class="grid md:grid-cols-2 gap-10 mt-10">
+                <div class="bg-gradient-to-br from-amber-600 to-orange-700 text-white rounded-4xl p-10 shadow-2xl">
+                    <p class="text-3xl mb-6">Legal</p>
+
+                    <ul class="space-y-4">
+                        <li>&bull; FSSAI license</li>
+                        <li>&bull; GST details (if applicable)</li>
+                        <li>&bull; PAN, bank account</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gradient-to-br from-teal-600 to-cyan-700 text-white rounded-4xl p-10 shadow-2xl">
+                    <p class="text-3xl mb-6">Operational</p>
+
+                    <ul class="space-y-4">
+                        <li>&bull; Fixed address &amp; working kitchen</li>
+                        <li>&bull; Defined menu with prices</li>
+                        <li>&bull; Operating hours &amp; contact</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">5&ndash;6. Steps to list on Zomato &amp; Swiggy</h2>
+
+            <div class="grid md:grid-cols-2 gap-10 mt-10">
+                <div class="bg-gradient-to-br from-red-600 to-pink-600 text-white rounded-4xl p-10 shadow-2xl">
+                    <h3 class="text-3xl mb-8">Zomato</h3>
+
+                    <ol class="space-y-5 text-left pl-6">
+                        <li>Go to &ldquo;Zomato for Business&rdquo; (website or app), search your restaurant, and either
+                            claim an existing listing or click &ldquo;Add your restaurant.&rdquo;</li>
+                        <li>Fill the registration form: restaurant name, address, city, cuisine, contact, upload menu
+                            and photos; then Zomato verifies documents and signs an online agreement before activating
+                            your listing.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-500 to-orange-700 text-white rounded-4xl p-10 shadow-2xl">
+                    <h3 class="text-3xl mb-8">Swiggy</h3>
+
+                    <ol class="space-y-5 text-left pl-6">
+                        <li>Install the Swiggy Owner/Partner app or visit the Swiggy partner page and create an account
+                            with your phone number.</li>
+                        <li>Submit required documents (FSSAI, PAN, bank details), enter restaurant details, upload menu
+                            and photos; after verification and agreement, your restaurant goes live on the Swiggy app.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">7. Designing a menu for delivery</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Use clear dish names, short descriptions, and correct pricing; include
+                popular, high-margin items that travel well (do not turn soggy quickly).<br />
+                <br />
+                Add attractive photos, highlight bestsellers/combo meals, and ensure packaging is suitable for transport
+                and maintains food quality.
+            </p>
+
+            <div class="media-wrapper"><img alt="Delivery Menu"
+                    src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=1200&amp;q=80" /></div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">8&ndash;9. Commissions, pricing &amp; profits + Ratings &amp; promotions</h2>
+
+            <div class="grid md:grid-cols-2 gap-10 mt-10">
+                <div class="bg-gradient-to-br from-amber-600 to-orange-600 text-white rounded-4xl p-10 shadow-2xl">
+                    <p class="text-3xl mb-4">Commissions</p>
+
+                    <p class="text-5xl">22&ndash;30%</p>
+
+                    <p class="mt-4">Restaurants must price items to cover ingredients, packaging, commission, and
+                        delivery-related costs while still staying attractive to customers.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-500 to-red-600 text-white rounded-4xl p-10 shadow-2xl">
+                    <p class="text-3xl mb-4">Ratings &amp; Promotions</p>
+
+                    <p class="text-4xl">4.2+ rating = top search ranking</p>
+
+                    <p class="mt-4">Good ratings and customer reviews help the restaurant appear higher in search
+                        results on both apps. Restaurants can run discounts, offers, and paid promotions within the app
+                        to increase visibility and order volume.</p>
+                </div>
+            </div>
+        </section>
+        <!-- ACTIVITY SIMULATOR – WITH RESET BUTTON -->
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 to-orange-50">
+            <div class="text-center space-y-8">
+                <h2 class="text-5xl md:text-6xl text-amber-900">Delivery Readiness Simulator</h2>
+
+                <p class="text-3xl md:text-4xl text-amber-800">Is your cafe ready for Zomato &amp; Swiggy?</p>
+
+                <p class="text-xl max-w-4xl mx-auto">Answer step-by-step on this phone simulator</p>
+
+                <div class="simulator-container">
+                    <div class="phone-simulator">
+                        <div class="phone-screen"
+                            style="background-image: url(&quot;https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&amp;q=80&quot;);">
+                            <div class="sim-header">Cafe Readiness Check</div>
+
+                            <div class="sim-level active" id="level1">
+                                <div class="sim-question">
+                                    <p>1. Do you have an FSSAI license?</p>
+                                    <select class="sim-select" id="q1">
+                                        <option value="20">Yes</option>
+                                        <option value="10">Applied</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <button class="sim-next-btn" onclick="nextLevel(2)">Next &rarr;</button>
+                            </div>
+
+                            <div class="sim-level" id="level2">
+                                <div class="sim-question">
+                                    <p>2. Is your menu ready with photos &amp; pricing?</p>
+                                    <select class="sim-select" id="q2">
+                                        <option value="20">Yes</option>
+                                        <option value="10">Partial</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <button class="sim-next-btn" onclick="nextLevel(3)">Next &rarr;</button>
+                            </div>
+
+                            <div class="sim-level" id="level3">
+                                <div class="sim-question">
+                                    <p>3. Do you have leak-proof packaging?</p>
+                                    <select class="sim-select" id="q3">
+                                        <option value="20">Yes</option>
+                                        <option value="10">Working on it</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <button class="sim-next-btn" onclick="nextLevel(4)">Next &rarr;</button>
+                            </div>
+
+                            <div class="sim-level" id="level4">
+                                <div class="sim-question">
+                                    <p>4. Can you accept online payments?</p>
+                                    <select class="sim-select" id="q4">
+                                        <option value="20">Yes</option>
+                                        <option value="10">Soon</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <button class="sim-next-btn" onclick="nextLevel(5)">Next &rarr;</button>
+                            </div>
+
+                            <div class="sim-level" id="level5">
+                                <div class="sim-question">
+                                    <p>5. Is your staff trained for delivery orders?</p>
+                                    <select class="sim-select" id="q5">
+                                        <option value="20">Yes</option>
+                                        <option value="10">Some training</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <button class="sim-next-btn" onclick="nextLevel(6)">Next &rarr;</button>
+                            </div>
+
+                            <div class="sim-level" id="level6">
+                                <div class="sim-question">
+                                    <p>6. Do you have backup internet/power?</p>
+                                    <select class="sim-select" id="q6">
+                                        <option value="20">Yes</option>
+                                        <option value="10">Partial</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <button class="sim-next-btn" onclick="showResult()">Get My Score</button>
+                            </div>
+
+                            <div class="sim-level sim-complete" id="complete">
+                                <div class="text-9xl mb-8">🎉</div>
+
+                                <h3>Your Readiness Score</h3>
+
+                                <div class="text-8xl text-amber-600 mb-8" id="finalScore">0%</div>
+
+                                <p class="text-2xl max-w-md mx-auto" id="finalMsg">&nbsp;</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ADDED RESET ACTIVITY BUTTON -->
+
+                <div class="mt-12"><button
+                        class="px-16 py-4 bg-gray-700 hover:bg-gray-800 text-white text-2xl font-black rounded-full shadow-2xl hover:scale-110 transition"
+                        onclick="resetSimulator()">Reset Activity</button></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        }
+    };
+
+    // DYNAMIC BACKGROUND IMAGES FOR EACH QUESTION
+    const backgrounds = [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
+        "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1200&q=80",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80", // leak-proof packaging image
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80",
+        "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80",
+        "https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=1200&q=80",
+        "https://images.unsplash.com/photo-1554118811-3e0d0c806616?w=1200&q=80"
+    ];
+    let answers = {};
+    let currentLevel = 1;
+
+    function nextLevel(level) {
+        const select = document.getElementById('q' + (level - 1));
+        if (select) answers[level - 1] = parseInt(select.value);
+        document.querySelectorAll('.sim-level').forEach(l => l.classList.remove('active'));
+        document.getElementById('level' + level).classList.add('active');
+        currentLevel = level;
+        document.querySelector('.phone-screen').style.backgroundImage = `url(${backgrounds[level - 1]})`;
+    }
+
+    function showResult() {
+        const select = document.getElementById('q6');
+        if (select) answers[6] = parseInt(select.value);
+        let total = 0;
+        for (let i = 1; i <= 6; i++) {
+            total += answers[i] || 0;
+        }
+        const percent = Math.min(100, total);
+        let msg = "";
+        if (percent >= 90) msg = "PERFECT! You're 100% ready to launch on delivery apps!";
+        else if (percent >= 70) msg = "Excellent! Just a few final touches needed.";
+        else if (percent >= 50) msg = "Good progress – focus on packaging and menu.";
+        else if (percent >= 30) msg = "Getting there – prioritize legal documents.";
+        else msg = "Let's get your cafe delivery-ready step by step!";
+        document.getElementById('finalScore').textContent = percent + "%";
+        document.getElementById('finalMsg').textContent = msg;
+        document.querySelectorAll('.sim-level').forEach(l => l.classList.remove('active'));
+        document.getElementById('complete').classList.add('active');
+        document.querySelector('.phone-screen').style.backgroundImage = `url(${backgrounds[6]})`;
+        confetti({ particleCount: 1500, spread: 180, origin: { y: 0.5 } });
+    }
+
+    function resetSimulator() {
+        answers = {};
+        currentLevel = 1;
+        document.querySelectorAll('.sim-select').forEach(s => s.selectedIndex = 0);
+        document.querySelectorAll('.sim-level').forEach(l => l.classList.remove('active'));
+        document.getElementById('level1').classList.add('active');
+        document.querySelector('.phone-screen').style.backgroundImage = `url(${backgrounds[0]})`;
+    }
+
+    // Initial background
+    document.querySelector('.phone-screen').style.backgroundImage = `url(${backgrounds[0]})`;
+</script>
+
+<!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector('.zoom-img');
+
+    document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+        if(!img.closest('button') && !img.closest('.flip-card')) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zoomImg.src = img.src;
+                overlay.classList.add('active');
+            });
+        }
+    });
+
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.position = 'absolute';
+        iframe.style.top = '0';
+        iframe.style.left = '0';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.margin = 'auto';
+    });
+    document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+        wrapper.style.margin = '0 auto';
+        wrapper.style.display = 'block';
+    });
+});
+</script>

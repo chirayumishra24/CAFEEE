@@ -1,0 +1,1101 @@
+<div>
+    <div>
+        <div>
+            <div>
+                <div>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/gif1.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+        width: 100%;
+    }
+
+    /* CONTENT CARDS */
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 0.5rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    .content-card h2,
+    .content-card h3 {
+        font-size: clamp(20px, 3vw, 30px) !important;
+    }
+
+    p,
+    li,
+    ul,
+    ol,
+    div {
+        font-size: clamp(14px, 1.6vw, 16px) !important;
+        line-height: 1.8 !important;
+    }
+
+    .header-subtitle {
+        font-size: clamp(16px, 2.2vw, 22px) !important;
+    }
+
+    * {
+        font-weight: normal !important;
+    }
+
+    strong {
+        font-weight: 500 !important;
+    }
+
+    /* AUDIO CONTAINER */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    /* INTRO MEDIA */
+    .intro-media-grid {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .intro-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1.6rem;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .intro-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .youtube-portrait {
+        aspect-ratio: 9 / 16;
+        width: 100%;
+        max-width: 360px;
+        border-radius: 1.6rem;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* EQUIPMENT GALLERY */
+    .equipment-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .equipment-img {
+        width: 100%;
+        height: auto;
+        border-radius: 1.6rem;
+        border: 4px solid transparent;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        transition: all 0.4s ease;
+    }
+
+    .equipment-img:hover {
+        transform: scale(1.08);
+        border-color: var(--brand-gold);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* SUPPLIERS GALLERY – 2×2 FLEX LAYOUT */
+    .suppliers-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-top: 2.5rem;
+        justify-content: center;
+        align-items: stretch;
+    }
+
+    .suppliers-img {
+        flex: 0 1 calc(50% - 1rem);
+        min-width: 300px;
+        border-radius: 2.2rem;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s ease;
+    }
+
+    .suppliers-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+    }
+
+    .suppliers-img:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+    }
+
+    .suppliers-img:hover img {
+        transform: scale(1.1);
+    }
+
+    /* FIRST IMAGE SPECIAL – SMALLER HEIGHT & CENTERED */
+    .suppliers-img.first {
+        align-self: center;
+        height: calc(100% - 15px);
+        /* Reduce height by 15px */
+    }
+
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+
+        .suppliers-img {
+            flex: 1 1 100%;
+            min-width: auto;
+        }
+
+        .suppliers-img.first {
+            height: auto;
+        }
+    }
+
+    /* SKETCHFAB SECTIONS */
+    .sketchfab-section {
+        margin-top: 3rem;
+    }
+
+    .sketchfab-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 3rem 2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .sketchfab-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    .sketchfab-controls {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .sketchfab-controls button {
+        padding: 12px 24px;
+        background: var(--brand-gold);
+        color: white;
+        border: none;
+        border-radius: 999px;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s;
+    }
+
+    .sketchfab-controls button:hover {
+        transform: scale(1.1);
+        background: #c9a100;
+    }
+
+    .sketchfab-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 2rem;
+    }
+
+    .sketchfab-wrapper {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 1.6rem;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .sketchfab-wrapper iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .sketchfab-fullscreen-btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 48px;
+        height: 48px;
+        background: rgba(0, 0, 0, 0.6);
+        border: 3px solid white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.3s;
+    }
+
+    .sketchfab-fullscreen-btn:hover {
+        background: var(--brand-gold);
+        transform: scale(1.15);
+    }
+
+    /* REDUCED IMAGES */
+    .chapter-image {
+        max-width: 70%;
+        height: auto;
+        border-radius: 1.6rem;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        margin: 2rem auto;
+        display: block;
+    }
+
+    /* SIMULATOR */
+    .sim-level {
+        background: white;
+        border-radius: 2rem;
+        padding: 2rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        border: 4px solid #d97706;
+    }
+
+    .sim-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 1.6rem;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        margin: 1rem 0;
+    }
+
+    #startSimBtn {
+        padding: 16px 40px;
+        font-size: 28px;
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+        border-radius: 999px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+        margin: 0 auto;
+        display: block;
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+
+<div id="backToTopBtn" style="display: flex;"><svg fill="none" stroke="currentColor" stroke-width="3"
+        viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar" style="transform: scaleY(0.811992);">&nbsp;</div>
+</div>
+
+<header><img alt="Cafe Operations" src="/s/articles/6931543fe4ce2a29a7e10c11/images/yoink.jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6">Module 3 &middot; Cafe
+            Foundations</div>
+
+        <h1 class="leading-tight">Chapter 4 &ndash; <span class="text-amber-200">Setting Up Your<br />
+                Cafe Operations</span><br />
+            <span class="header-subtitle">The Engine That Runs Your Dream 24&times;7</span>
+        </h1>
+    </div>
+</header>
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script>
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe3.4.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-16">
+    <div class="max-w-6xl mx-auto px-6 space-y-12">
+        <section class="reveal">
+            <div class="content-card text-center">
+                <div class="space-y-8">
+                    <h2 class="mb-8">Your Cafe&rsquo;s Engine</h2>
+
+                    <div class="intro-media-grid">
+                        <div class="intro-image-wrapper"><img alt="Cafe Operations" class="intro-image"
+                                src="/s/articles/69365912df618011ac567b87/images/image-20251208102112-1.png" /></div>
+
+                        <div class="flex items-center justify-center"><iframe
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen="" class="yt-standard youtube-portrait"
+                                src="https://www.youtube.com/embed/kAaL3g9zKUQ" title="Cafe Operations Tips"></iframe>
+                        </div>
+                    </div>
+
+                    <p class="text-2xl max-w-5xl mx-auto mt-10">After location, your <strong>equipment &amp;
+                            operations</strong> are the heart of your caf&eacute;.<br />
+                        Get this right &rarr; smooth service, happy customers, and healthy profits.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">1. Essential Equipment Checklist</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">A cafe setup needs several types of equipment. You&rsquo;ll need to
+                invest in quality espresso machines (INR 42,190 to INR 2,531,413), industrial coffee grinders (INR
+                50,628 to INR 337,521), and drip coffee makers (INR 3,375 to INR 50,628). You&rsquo;ll also need
+                refrigeration systems, ovens, food preparation surfaces, and cleaning stations.<br />
+                <br />
+                Smart cafe owners save a lot by buying lightly used equipment. A detailed POS system that works during
+                internet outages and speeds up checkouts is vital too. Your food safety depends on proper storage
+                containers, date labels, first aid kits, and food-grade chemical supplies.
+            </p>
+
+            <div class="equipment-gallery max-w-5xl mx-auto"><img alt="Essential Cafe Equipment 1" class="equipment-img"
+                    src="/s/articles/694123109cbc7f352bae7471/images/Airbrush-IMAGE-ENHANCER-1765874665789-1765874665789.jpg" />
+                <img alt="Essential Cafe Equipment 2" class="equipment-img"
+                    src="/s/articles/694123109cbc7f352bae7471/images/Airbrush-IMAGE-ENHANCER-1765874682036-1765874682036.jpg" />
+                <img alt="Essential Cafe Equipment 3" class="equipment-img"
+                    src="/s/articles/694123109cbc7f352bae7471/images/Airbrush-IMAGE-ENHANCER-1765874730427-1765874730427.jpg" />
+            </div>
+        </section>
+
+        <section class="reveal sketchfab-section">
+            <div class="sketchfab-card text-center">
+                <h2 class="text-4xl text-amber-900 mb-8">Explore Key Equipment in 3D</h2>
+
+                <div class="sketchfab-controls"><button fdprocessedid="00s76j" id="toggleScrollBtn">Enable
+                        Auto-Scroll</button></div>
+
+                <div class="sketchfab-grid max-w-6xl mx-auto">
+                    <div class="sketchfab-wrapper"><button class="sketchfab-fullscreen-btn" fdprocessedid="czt6q"
+                            onclick="this.parentElement.querySelector('iframe').requestFullscreen()"><svg fill="none"
+                                stroke="white" stroke-width="3" viewbox="0 0 24 24">
+                                <path
+                                    d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3">
+                                </path>
+                            </svg></button><iframe allow="autoplay; fullscreen; xr-spatial-tracking"
+                            src="https://sketchfab.com/models/cd928790c62948fa94d1dbb0454e2ef6/embed"
+                            title="Canarian_cafe_-_coffee_grinder"></iframe></div>
+
+                    <div class="sketchfab-wrapper"><button class="sketchfab-fullscreen-btn" fdprocessedid="7baapv"
+                            onclick="this.parentElement.querySelector('iframe').requestFullscreen()"><svg fill="none"
+                                stroke="white" stroke-width="3" viewbox="0 0 24 24">
+                                <path
+                                    d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3">
+                                </path>
+                            </svg></button><iframe allow="autoplay; fullscreen; xr-spatial-tracking"
+                            src="https://sketchfab.com/models/fce0acd4c9704e3e97bf3a21a254e5ef/embed"
+                            title="Canarian_cafe_-_coffee_machine"></iframe></div>
+                </div>
+
+                <div class="max-w-5xl mx-auto mt-6 text-sm text-gray-600">
+                    <p>Models by <a class="text-amber-700 font-medium" href="https://sketchfab.com/cafeedesigner"
+                            target="_blank">cafeedesigner</a> on Sketchfab</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">2. Designing an Efficient Kitchen Layout</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">The way you arrange your kitchen makes a huge difference in workflow.
+                Here are some popular layouts to think over:</p>
+
+            <div class="grid md:grid-cols-3 gap-10 mt-10">
+                <div class="bg-gradient-to-br from-amber-600 to-orange-600 text-white rounded-4xl p-10 shadow-2xl">
+                    <h3 class="text-3xl mb-4">Assembly Line</h3>
+
+                    <p>Perfect for busy cafes that need systematic preparation</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-amber-500 to-yellow-500 text-white rounded-4xl p-10 shadow-2xl">
+                    <h3 class="text-3xl mb-4">Island Layout</h3>
+
+                    <p>Cooking in centre, prep around</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-600 to-red-600 text-white rounded-4xl p-10 shadow-2xl">
+                    <h3 class="text-3xl mb-4">Zoning Layout</h3>
+
+                    <p>Separate zones for each task</p>
+                </div>
+            </div>
+
+            <p class="mt-10 italic text-amber-900">Golden Rule: 60% dining &bull; 40% kitchen &amp; ops</p>
+            <img alt="Efficient Kitchen Layout" class="chapter-image mt-10"
+                src="/s/articles/693ff0ab4849ab32024061f7/images/download (3).jpg" />
+        </section>
+
+        <section class="reveal sketchfab-section">
+            <div class="sketchfab-card text-center">
+                <h2 class="text-4xl text-amber-900 mb-8">Visualize Your Cafe Layout in 3D</h2>
+
+                <div class="max-w-5xl mx-auto">
+                    <div class="sketchfab-wrapper"><button class="sketchfab-fullscreen-btn" fdprocessedid="e1uztd"
+                            onclick="this.parentElement.querySelector('iframe').requestFullscreen()"><svg fill="none"
+                                stroke="white" stroke-width="3" viewbox="0 0 24 24">
+                                <path
+                                    d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3">
+                                </path>
+                            </svg></button><iframe allow="autoplay; fullscreen; xr-spatial-tracking"
+                            src="https://sketchfab.com/models/f5338e2b67e143c68ca7fc9e0082d644/embed"
+                            title="Free_isometric_cafe"></iframe></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">3. Selecting the Right Suppliers</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Start by listing everything you need to find reliable suppliers. Local
+                suppliers often offer fresher products at better prices, while specialty vendors are great for unique
+                items like specialty coffee or pastries.<br />
+                <br />
+                Look at each vendor&rsquo;s business practices, quality, costs, payment terms, and refund policies.
+                It&rsquo;s worth mentioning that you should check ingredients in person before signing contracts. Having
+                multiple supplier relationships helps keep your inventory steady.
+            </p>
+
+            <div class="suppliers-gallery max-w-5xl mx-auto">
+                <div class="suppliers-img first"><img alt="Coffee Still Life"
+                        src="/s/articles/69365912df618011ac567b87/images/Gemini_Generated_Image_ljbtbgljbtbgljbt.png"
+                        style="width: 1057px; height: 768px;" /></div>
+
+                <div class="suppliers-img"><img alt="Coffee Beans and Cup"
+                        src="/s/articles/69365912df618011ac567b87/images/ffffff.jpg"
+                        style="width: 564px; height: 444px;" /></div>
+
+                <div class="suppliers-img"><img alt="Food Table Top View"
+                        src="/s/articles/693ff0ab4849ab32024061f7/images/high-angle-view-food-table.jpg" /></div>
+
+                <div class="suppliers-img"><img alt="Cafe Supplies"
+                        src="/s/articles/693ff0ab4849ab32024061f7/images/uuuuu.jpg" /></div>
+            </div>
+        </section>
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">4. Implementing Cafe Management Software</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Today&rsquo;s cafes run better with specialized management software.
+                These systems make inventory management easier, automate orders, and give you analytical insights. The
+                best systems include customer loyalty programs, online ordering, and detailed sales tracking.<br />
+                <br />
+                Pick software that combines POS, inventory, and customer management in one system. This gives you
+                real-time business insights and cuts down manual work by up to 80%.
+            </p>
+            <img alt="POS Software" class="intro-image"
+                src="/s/articles/693a4c6d0e8fbf6b2163e290/images/Airbrush-IMAGE-ENHANCER-1765430577533-1765430577533.png" />
+        </section>
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 to-orange-50">
+            <div class="text-center space-y-12">
+                <h2 class="text-5xl md:text-6xl text-amber-900">Cafe Operations Simulator</h2>
+
+                <p class="text-3xl md:text-4xl text-amber-800">Build &amp; Launch Your Cafe Step-by-Step!</p>
+
+                <p class="text-xl max-w-4xl mx-auto">Click through the phases to set up your operations. Complete all
+                    levels to launch your dream cafe!</p>
+                <button class="hover:scale-110 transition" fdprocessedid="jj8ldc" id="startSimBtn">Start
+                    Simulator</button>
+
+                <div class="hidden space-y-16 mt-12" id="simulator">
+                    <div class="sim-level">
+                        <h3 class="text-4xl text-amber-900 mb-6">Level 1: Design Your Kitchen Layout</h3>
+
+                        <p class="text-xl mb-8">Choose an efficient layout to keep things running smoothly!</p>
+                        <img alt="Assembly Line Kitchen Layout" class="sim-image"
+                            src="https://cdn.prod.website-files.com/61ae0993f3dd9207a5c3a932/63a1da5215c30e355c28d03c_Assembly%20line.jpg" /><button
+                            class="next-level mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
+                            data-next="2">Next &rarr;</button>
+                    </div>
+
+                    <div class="sim-level hidden" id="level2">
+                        <h3 class="text-4xl text-amber-900 mb-6">Level 2: Secure Your Suppliers</h3>
+
+                        <p class="text-xl mb-8">Find reliable partners for fresh ingredients!</p>
+                        <img alt="Coffee Supplier Delivery" class="sim-image"
+                            src="https://www.specialtyjava.com/mm5/graphics/00000002/1/ChatGPT%20Image%20Aug%2019,%202025,%2005_41_53%20AM.jpg" /><button
+                            class="next-level mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
+                            data-next="3">Next &rarr;</button>
+                    </div>
+
+                    <div class="sim-level hidden" id="level3">
+                        <h3 class="text-4xl text-amber-900 mb-6">Level 3: Set Up Your POS System</h3>
+
+                        <p class="text-xl mb-8">Choose modern software for smooth transactions!</p>
+                        <img alt="Cafe POS Tablet" class="sim-image"
+                            src="https://getquantic.com/wp-content/uploads/2024/07/ipad-with-reader.webp" /><button
+                            class="next-level mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
+                            data-next="4">Next &rarr;</button>
+                    </div>
+
+                    <div class="sim-level hidden" id="level4">
+                        <h3 class="text-4xl text-amber-900 mb-6">Level 4: Train Your Team</h3>
+
+                        <p class="text-xl mb-8">Prepare your staff for excellent service!</p>
+                        <img alt="Cafe Staff Training" class="sim-image"
+                            src="https://miro.medium.com/v2/resize:fit:1400/0*dvrLXVJ3ZtPjkbw0.jpg" /><button
+                            class="next-level mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
+                            data-next="complete">Launch Cafe!</button>
+                    </div>
+
+                    <div class="sim-level hidden" id="complete">
+                        <h3 class="text-5xl text-amber-900 mb-8">🎉 Congratulations! Your Cafe is Ready! 🎉</h3>
+                        <img alt="Cafe Grand Opening Celebration" class="sim-image"
+                            src="https://images.squarespace-cdn.com/content/v1/56a2785c69a91af45e06a188/1626890870291-VR7C0VX52ET1B3U637DC/Restaurant+Grand+Opening.png?format=1500w" />
+                        <p class="text-3xl mt-8">You&#39;ve successfully set up your cafe operations!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        }
+    };
+
+    let scrollInterval = null;
+    document.getElementById('toggleScrollBtn').addEventListener('click', () => {
+        if (scrollInterval) {
+            clearInterval(scrollInterval);
+            scrollInterval = null;
+            document.getElementById('toggleScrollBtn').textContent = 'Enable Auto-Scroll';
+        } else {
+            scrollInterval = setInterval(() => {
+                document.querySelectorAll('.sketchfab-wrapper iframe').forEach(iframe => {
+                    iframe.contentWindow.postMessage({ type: 'orbit', angle: 0.01 }, '*');
+                });
+            }, 50);
+            document.getElementById('toggleScrollBtn').textContent = 'Disable Auto-Scroll';
+        }
+    });
+
+    document.getElementById('startSimBtn').addEventListener('click', () => {
+        document.getElementById('startSimBtn').classList.add('hidden');
+        document.getElementById('simulator').classList.remove('hidden');
+        confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 } });
+    });
+
+    document.querySelectorAll('.next-level').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const current = btn.closest('.sim-level');
+            const next = btn.dataset.next;
+            current.classList.add('hidden');
+            if (next === 'complete') {
+                document.getElementById('complete').classList.remove('hidden');
+                confetti({ particleCount: 1500, spread: 180, origin: { y: 0.5 } });
+            } else {
+                document.getElementById('level' + next).classList.remove('hidden');
+            }
+        });
+    });
+</script>
+
+<!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector('.zoom-img');
+
+    document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+        if(!img.closest('button') && !img.closest('.flip-card')) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zoomImg.src = img.src;
+                overlay.classList.add('active');
+            });
+        }
+    });
+
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.position = 'absolute';
+        iframe.style.top = '0';
+        iframe.style.left = '0';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.margin = 'auto';
+    });
+    document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+        wrapper.style.margin = '0 auto';
+        wrapper.style.display = 'block';
+    });
+});
+</script>

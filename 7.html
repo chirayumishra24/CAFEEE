@@ -1,0 +1,950 @@
+<div>
+    <div>
+        <div>
+            <div>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/gif1.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+        width: 100%;
+    }
+
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 3.5rem;
+        overflow: visible;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 1rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    .media-wrapper {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid rgba(180, 140, 80, 0.35);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .media-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem auto;
+        padding: 0 15px;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .standalone-video {
+        max-width: 1300px;
+        margin: 1.5rem auto;
+        padding: 0 15px;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* FONT SIZES – CONSISTENT WITH PREVIOUS CHAPTERS */
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    .content-card h2,
+    .content-card h3 {
+        font-size: clamp(20px, 3vw, 30px) !important;
+    }
+
+    p,
+    li,
+    ul,
+    ol,
+    div {
+        font-size: clamp(14px, 1.6vw, 16px) !important;
+        line-height: 1.8 !important;
+    }
+
+    /* SUBTITLE IN HEADER – 22PX */
+    .header-subtitle {
+        font-size: clamp(16px, 2.2vw, 22px) !important;
+    }
+
+    /* NO BOLD – ONLY LIGHT EMPHASIS */
+    * {
+        font-weight: normal !important;
+    }
+
+    strong {
+        font-weight: 500 !important;
+    }
+
+    /* REDUCED BOTTOM SPACING BEFORE FOOTER – PERMANENT */
+    main {
+        padding-bottom: 4rem !important;
+    }
+
+    main>div {
+        space-y-16: true;
+    }
+
+    /* ACTIVITY SELECT */
+    .activity-select {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 20px;
+        border: 4px solid #d97706;
+        border-radius: 20px;
+        background: white;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+        background-position: right 20px center;
+        background-repeat: no-repeat;
+        background-size: 16px;
+    }
+
+    .activity-select:focus {
+        outline: none;
+        border-color: #f59e0b;
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.3);
+    }
+
+    /* ACTIVITY NAME INPUT */
+    .activity-name-input {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 20px;
+        border: 4px solid #d97706;
+        border-radius: 20px;
+        background: white;
+    }
+
+    .activity-name-input:focus {
+        outline: none;
+        border-color: #f59e0b;
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.3);
+    }
+
+    /* REDUCED BUTTON SIZE IN ACTIVITY */
+    #designCafeBtn {
+        padding: 14px 40px !important;
+        font-size: 28px !important;
+    }
+
+    /* AUDIO CONTAINER – UNTOUCHED */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    audio::-webkit-media-controls-panel {
+        background-color: #E6E6FA;
+        border-radius: 12px;
+    }
+
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-timeline,
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display,
+    audio::-webkit-media-controls-volume-slider {
+        filter: hue-rotate(240deg) saturate(1.2);
+    }
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+        #gustoraFullscreenBtn {
+            width: 48px;
+            height: 48px;
+            top: 12px;
+            right: 12px;
+        }
+        #gustoraFullscreenBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #backToTopBtn {
+            width: 44px;
+            height: 44px;
+            bottom: 16px;
+            right: 16px;
+        }
+        #backToTopBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #progress-container {
+            width: 10px;
+            right: 6px;
+            height: 28vh;
+        }
+        header {
+            min-height: 45vh;
+        }
+        .content-card {
+            border-radius: 1.2rem;
+            margin: 0 auto;
+        }
+        .content-card::before {
+            border-radius: 1.2rem;
+        }
+        .video-wrapper {
+            border-radius: 1rem;
+            border-width: 3px;
+        }
+        .media-wrapper {
+            border-radius: 0.8rem;
+        }
+    }
+
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+<!-- FULLSCREEN BUTTON -->
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+<!-- BACK TO TOP BUTTON -->
+
+<div id="backToTopBtn" style="display: flex;"><svg fill="none" stroke="currentColor" stroke-width="3"
+        viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar" style="transform: scaleY(0.0857878);">&nbsp;</div>
+</div>
+
+<header><img alt="Indian Cafe Market 2025" src="/s/articles/6931543fe4ce2a29a7e10c11/images/hyhyhyhy.jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6">Module 3 &middot; How to Start a
+            Cafe Business in India</div>
+
+        <h1 class="leading-tight">Chapter 1 &ndash; <span class="text-amber-200">The Indian Market</span><br />
+            <span class="header-subtitle">The $855 Million Opportunity in 2025</span>
+        </h1>
+    </div>
+</header>
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script><!-- AUDIO – UNTOUCHED -->
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe3.1.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-16">
+    <div class="max-w-6xl mx-auto px-6 space-y-16"><!-- INTRO + VIDEO -->
+        <section class="reveal content-card text-center">
+            <div class="space-y-10">
+                <p class="text-2xl max-w-5xl mx-auto"><strong>India&rsquo;s coffee market has grown 10&ndash;15%
+                        annually over the past two decades</strong>,<br />
+                    fueled by a rising middle class and evolving urban lifestyle &mdash; making cafes a promising
+                    venture.</p>
+
+                <p class="max-w-5xl mx-auto">Starting a cafe typically requires ₹5&ndash;25 lakhs in investment, along
+                    with smart planning and market insight. This guide covers everything aspiring cafe owners need to
+                    know, from licenses and legalities to building a welcoming space that keeps customers coming back.
+                </p>
+
+                <div class="video-container max-w-5xl mx-auto">
+                    <div class="video-wrapper"><iframe class="yt-standard" allowfullscreen="" loading="lazy"
+                            src="https://www.youtube.com/embed/vquLFeXuiyo?rel=0&amp;start=0&amp;end=722"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- MARKET OVERVIEW -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-12">The Indian Cafe Market in 2025</h2>
+
+            <p class="max-w-5xl mx-auto mb-12">India&rsquo;s cafe market shows remarkable progress. Experts project it
+                will reach <strong>USD 855 million by 2025</strong>. The market has grown beyond its tea-drinking roots.
+                Urban areas now embrace coffee culture thanks to changing priorities and higher disposable incomes. The
+                coffee retail chain market grows <strong>10.15% each year</strong>. This makes it the perfect time to
+                think about starting a cafe in India.</p>
+
+            <div class="max-w-5xl mx-auto">
+                <div class="media-wrapper"><img alt="Market growth"
+                        src="/s/articles/6933befaa913c145d598e7b9/images/image-20251208135122-5.png" /></div>
+            </div>
+        </section>
+        <!-- TYPES OF CAFES -->
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 to-orange-50 text-center">
+            <h2 class="mb-12">Types of Cafes Thriving in 2025</h2>
+
+            <div class="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                <div class="bg-white rounded-3xl p-10 shadow-2xl hover:scale-105 transition border-4 border-amber-300">
+                    <p class="text-2xl mb-4 text-amber-900">Specialty Coffee Shops</p>
+
+                    <p>Single-origin beans, expert brewing, local shade-grown advantage</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-10 shadow-2xl hover:scale-105 transition border-4 border-amber-300">
+                    <p class="text-2xl mb-4 text-amber-900">Quick-Service Outlets</p>
+
+                    <p>Fast, consistent, sustainable coffee on the go</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-10 shadow-2xl hover:scale-105 transition border-4 border-amber-300">
+                    <p class="text-2xl mb-4 text-amber-900">Health-Conscious Cafes</p>
+
+                    <p>70%+ consumers want healthier choices &mdash; plant milks, superfoods</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-10 shadow-2xl hover:scale-105 transition border-4 border-amber-300">
+                    <p class="text-2xl mb-4 text-amber-900">Co-Working Cafes</p>
+
+                    <p>Wi-Fi, power sockets, long hours &mdash; loved by freelancers</p>
+                </div>
+            </div>
+        </section>
+        <!-- TARGET AUDIENCE -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-12">Who Is Your Customer?</h2>
+
+            <p class="max-w-5xl mx-auto mb-12">Millennials, full-time workers, parents with kids under 18, city
+                dwellers, and teenagers drive India&rsquo;s cafe industry. <strong>Young professionals aged
+                    25&ndash;34</strong> promote coffee shops the most and lead coffee consumption trends.<br />
+                <br />
+                This group looks for premium offerings and likes to try new varieties. Quality experiences matter to
+                them, and they&rsquo;ll pay more for specialty coffee and good ambiance.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+                <div
+                    class="bg-gradient-to-b from-amber-100 to-amber-50 rounded-3xl p-10 shadow-2xl border-4 border-amber-400">
+                    <p class="text-4xl text-amber-900">25&ndash;34</p>
+
+                    <p class="text-xl mt-3 text-amber-800">Decision Makers</p>
+                </div>
+
+                <div
+                    class="bg-gradient-to-b from-amber-100 to-amber-50 rounded-3xl p-10 shadow-2xl border-4 border-amber-400">
+                    <p class="text-4xl text-amber-900">Premium Seekers</p>
+
+                    <p class="text-xl mt-3 text-amber-800">Pay for Quality</p>
+                </div>
+
+                <div
+                    class="bg-gradient-to-b from-amber-100 to-amber-50 rounded-3xl p-10 shadow-2xl border-4 border-amber-400">
+                    <p class="text-4xl text-amber-900">Instagram Gen</p>
+
+                    <p class="text-xl mt-3 text-amber-800">Aesthetic First</p>
+                </div>
+            </div>
+        </section>
+        <!-- ACTIVITY: Design Your Dream Cafe Concept -->
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 via-orange-50 to-red-50">
+            <div class="text-center space-y-10">
+                <h2 class="text-5xl text-amber-900">Chapter Activity</h2>
+
+                <p class="text-4xl text-amber-800">Design Your Dream Cafe Concept!</p>
+
+                <p class="text-2xl max-w-5xl mx-auto">Answer a few quick questions &rarr; Get your personalized cafe
+                    idea with key features &amp; tips!</p>
+
+                <div class="max-w-5xl mx-auto bg-white/95 rounded-3xl p-12 shadow-2xl border-4 border-amber-600">
+                    <div class="space-y-12 text-left">
+                        <div class="bg-amber-50/50 rounded-3xl p-8">
+                            <p class="text-2xl text-amber-900 mb-4">1. Give your cafe a name!</p>
+                            <input class="activity-name-input" id="cafeName"
+                                placeholder="e.g. Brew Haven, Cozy Corner..." type="text" />
+                        </div>
+
+                        <div class="bg-amber-50/50 rounded-3xl p-8">
+                            <p class="text-2xl text-amber-900 mb-4">2. Who is your main customer?</p>
+                            <select class="activity-select" id="customer">
+                                <option value="">Choose one</option>
+                                <option value="youngpro">Young Professionals (25-34)</option>
+                                <option value="premium">Premium Coffee Lovers</option>
+                                <option value="insta">Instagram Generation</option>
+                                <option value="family">Families &amp; Parents</option>
+                                <option value="health">Health-Conscious</option>
+                                <option value="freelancer">Freelancers &amp; Remote Workers</option>
+                            </select>
+                        </div>
+
+                        <div class="bg-amber-50/50 rounded-3xl p-8">
+                            <p class="text-2xl text-amber-900 mb-4">3. What vibe do you want?</p>
+                            <select class="activity-select" id="vibe">
+                                <option value="">Choose one</option>
+                                <option value="cozy">Cozy &amp; Relaxed</option>
+                                <option value="modern">Modern &amp; Minimal</option>
+                                <option value="instagrammable">Instagrammable &amp; Aesthetic</option>
+                                <option value="productive">Productive Work Space</option>
+                                <option value="fun">Fun &amp; Energetic</option>
+                            </select>
+                        </div>
+
+                        <div class="bg-amber-50/50 rounded-3xl p-8">
+                            <p class="text-2xl text-amber-900 mb-4">4. Key menu focus?</p>
+                            <select class="activity-select" id="menu">
+                                <option value="">Choose one</option>
+                                <option value="specialty">Specialty Coffee</option>
+                                <option value="health">Healthy &amp; Vegan Options</option>
+                                <option value="quick">Quick Grab-and-Go</option>
+                                <option value="desserts">Amazing Desserts</option>
+                                <option value="fusion">Indian Fusion</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- REDUCED BUTTON SIZE --><button
+                        class="mt-12 px-24 py-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 hover:from-purple-700 hover:to-red-700 text-white text-3xl font-black rounded-full shadow-2xl hover:scale-110 transition"
+                        id="designCafeBtn">DESIGN MY CAFE!</button>
+
+                    <div class="mt-16 p-12 bg-amber-900/95 rounded-4xl text-amber-50 hidden" id="cafeResult">
+                        <p class="text-3xl mb-6">Your Dream Cafe Concept:</p>
+
+                        <p class="text-5xl font-black text-amber-300 mb-8" id="conceptName">&nbsp;</p>
+
+                        <div class="text-2xl space-y-4" id="conceptDetails">&nbsp;</div>
+
+                        <p class="text-2xl mt-8" id="conceptTips">&nbsp;</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        }
+    };
+
+    // ACTIVITY: Design Your Dream Cafe Concept
+    document.getElementById('designCafeBtn').addEventListener('click', () => {
+        const name = document.getElementById('cafeName').value.trim() || "My Dream Cafe";
+        const customer = document.getElementById('customer').value;
+        const vibe = document.getElementById('vibe').value;
+        const menu = document.getElementById('menu').value;
+
+        if (!customer || !vibe || !menu) {
+            alert("Please answer all questions to design your cafe!");
+            return;
+        }
+
+        let concept = "";
+        let details = "";
+        let tips = "";
+
+        if (customer === "youngpro" && vibe === "productive") {
+            concept = "Premium Co-Working Cafe";
+            details = "Fast Wi-Fi • Plenty of power sockets • Quiet zones • Quality coffee";
+            tips = "Target business districts • Offer loyalty programs • Long operating hours";
+        } else if (customer === "premium" && menu === "specialty") {
+            concept = "Third-Wave Specialty Cafe";
+            details = "Single-origin beans • Pour-over brewing • Barista workshops";
+            tips = "Focus on education • Partner with local roasters • Host tasting events";
+        } else if (customer === "insta" && vibe === "instagrammable") {
+            concept = "Aesthetic Instagram Cafe";
+            details = "Neon signs • Flower walls • Beautiful plating • Signature drinks";
+            tips = "Invest in decor • Encourage photos • Run social media contests";
+        } else if (customer === "family") {
+            concept = "Family-Friendly Cafe";
+            details = "Kid menu • High chairs • Play corner • Relaxed atmosphere";
+            tips = "Weekend specials • Safe space • Partner with nearby schools";
+        } else if (customer === "health" && menu === "health") {
+            concept = "Wellness Cafe";
+            details = "Plant-based milks • Vegan treats • Superfood lattes • Calorie info";
+            tips = "Certifications • Yoga events • Fresh organic ingredients";
+        } else if (customer === "freelancer" && vibe === "productive") {
+            concept = "Digital Nomad Hub";
+            details = "Strong Wi-Fi • Comfortable seating • Meeting pods • Affordable stays";
+            tips = "Membership plans • Community events • Printer access";
+        } else {
+            concept = "Unique Fusion Cafe";
+            details = "Creative menu • Cozy vibe • Community events";
+            tips = "Build loyalty • Listen to feedback • Stay authentic";
+        }
+
+        document.getElementById('conceptName').textContent = `${name} – ${concept}`;
+        document.getElementById('conceptDetails').innerHTML = details.replace(/ • /g, '<br>• ');
+        document.getElementById('conceptTips').innerHTML = `<strong>Success Tips:</strong><br>${tips.replace(/ • /g, '<br>• ')}`;
+
+        document.getElementById('cafeResult').classList.remove('hidden');
+
+        confetti({ particleCount: 600, spread: 120, origin: { y: 0.6 } });
+    });
+</script>
+
+<!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector('.zoom-img');
+
+    document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+        if(!img.closest('button') && !img.closest('.flip-card')) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zoomImg.src = img.src;
+                overlay.classList.add('active');
+            });
+        }
+    });
+
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.position = 'absolute';
+        iframe.style.top = '0';
+        iframe.style.left = '0';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.margin = 'auto';
+    });
+    document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+        wrapper.style.margin = '0 auto';
+        wrapper.style.display = 'block';
+    });
+});
+</script>

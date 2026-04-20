@@ -1,0 +1,952 @@
+<div>
+    <div>
+        <div>
+            <div>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/eeeee.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+    }
+
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 3.5rem;
+        overflow: visible;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 1rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    .media-wrapper {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid rgba(180, 140, 80, 0.35);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .media-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem auto;
+        padding: 0 15px;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .standalone-video {
+        max-width: 1300px;
+        margin: 1.5rem auto;
+        padding: 0 15px;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* FONT SIZES – CONSISTENT WITH CHAPTER 1 */
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    .content-card h2,
+    .content-card h3 {
+        font-size: clamp(20px, 3vw, 30px) !important;
+    }
+
+    p,
+    li,
+    ul,
+    ol,
+    div {
+        font-size: clamp(14px, 1.6vw, 16px) !important;
+        line-height: 1.8 !important;
+    }
+
+    /* SUBTITLE IN HEADER – REDUCED TO 22PX */
+    .header-subtitle {
+        font-size: clamp(16px, 2.2vw, 22px) !important;
+    }
+
+    /* NO BOLD – ONLY LIGHT EMPHASIS */
+    * {
+        font-weight: normal !important;
+    }
+
+    strong {
+        font-weight: 500 !important;
+    }
+
+    /* AUDIO CONTAINER – UNTOUCHED */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    audio::-webkit-media-controls-panel {
+        background-color: #E6E6FA;
+        border-radius: 12px;
+    }
+
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-timeline,
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display,
+    audio::-webkit-media-controls-volume-slider {
+        filter: hue-rotate(240deg) saturate(1.2);
+    }
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+        #gustoraFullscreenBtn {
+            width: 48px;
+            height: 48px;
+            top: 12px;
+            right: 12px;
+        }
+        #gustoraFullscreenBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #backToTopBtn {
+            width: 44px;
+            height: 44px;
+            bottom: 16px;
+            right: 16px;
+        }
+        #backToTopBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #progress-container {
+            width: 10px;
+            right: 6px;
+            height: 28vh;
+        }
+        header {
+            min-height: 45vh;
+        }
+        .content-card {
+            border-radius: 1.2rem;
+            margin: 0 auto;
+        }
+        .content-card::before {
+            border-radius: 1.2rem;
+        }
+        .video-wrapper {
+            border-radius: 1rem;
+            border-width: 3px;
+        }
+        .media-wrapper {
+            border-radius: 0.8rem;
+        }
+    }
+
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+<!-- FULLSCREEN BUTTON -->
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+<!-- BACK TO TOP BUTTON -->
+
+<div id="backToTopBtn" style="display: flex;"><svg fill="none" stroke="currentColor" stroke-width="3"
+        viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar" style="transform: scaleY(0.303935);">&nbsp;</div>
+</div>
+
+<header><img alt="Chapter 2 Header"
+        src="/s/articles/6931543fe4ce2a29a7e10c11/images/Free Barista preparing coffee Photo - Barista, Coffee, Cafe _ Download at StockCake.jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6">SBPL &middot; How to Run Your
+            Caf&eacute;</div>
+
+        <h1 class="leading-tight">Chapter 2 &ndash; <span class="text-amber-200">Money Out, Money In</span><br />
+            <span class="header-subtitle">Costs and Revenue</span>
+        </h1>
+    </div>
+</header>
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script><!-- AUDIO – UNTOUCHED -->
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe1.2.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-40">
+    <div class="max-w-6xl mx-auto px-6 space-y-20"><!-- HERO IMAGE -->
+        <section class="reveal">
+            <div class="max-w-5xl mx-auto">
+                <div class="content-card !p-0 overflow-hidden">
+                    <div class="media-wrapper"><img alt="Costs and Revenue Illustration"
+                            src="/s/articles/69315215cf11512c89c765c2/images/image-20251204155738-1.png" /></div>
+                </div>
+            </div>
+        </section>
+        <!-- INTRO -->
+
+        <section class="reveal content-card">
+            <div class="space-y-10 text-center">
+                <h2>Chapter Focus</h2>
+
+                <p class="text-2xl max-w-5xl mx-auto"><strong>When starting a cafe, understanding costs (money out) and
+                        revenue (money in) is crucial for financial success. Costs are generally divided into fixed and
+                        variable categories to help manage budgeting and pricing effectively.</strong></p>
+            </div>
+        </section>
+        <!-- MOVED VIDEO FROM REVENUE SECTION – ABOVE FIXED COSTS -->
+
+        <section class="reveal standalone-video">
+            <div class="video-container">
+                <div class="video-wrapper"><iframe class="yt-standard" allowfullscreen="" loading="lazy"
+                        src="https://www.youtube.com/embed/VQuggFyQli8?rel=0"></iframe></div>
+            </div>
+        </section>
+        <!-- FIXED COSTS -->
+
+        <article class="reveal content-card">
+            <h2 class="mb-12 text-center">Fixed Costs in a Cafe</h2>
+
+            <ul class="space-y-8 max-w-4xl mx-auto list-disc pl-8">
+                <li><strong>Rent or lease payments for the cafe space are fixed costs because they do not change with
+                        the number of customers served.</strong></li>
+                <li><strong>Salaries and wages for permanent staff including managers, baristas, and cleaners are also
+                        fixed costs paid regularly regardless of sales.</strong></li>
+                <li><strong>Other fixed expenses can include business licenses, insurance, equipment leases, and loan
+                        repayments.</strong></li>
+            </ul>
+        </article>
+        <!-- VARIABLE COSTS -->
+
+        <article class="reveal content-card">
+            <h2 class="mb-12 text-center">Variable Costs in a Cafe</h2>
+
+            <ul class="space-y-8 max-w-4xl mx-auto list-disc pl-8">
+                <li><strong>Ingredients like coffee beans, milk, sugar, baked goods, and other consumables vary directly
+                        with the number of beverages or food items sold.</strong></li>
+                <li><strong>Utilities such as electricity, water, and gas fluctuate based on operational hours and
+                        usage.</strong></li>
+                <li><strong>Packaging materials like cups, lids, napkins, and stirrers also increase with volume
+                        served.</strong></li>
+            </ul>
+        </article>
+        <!-- REVENUE -->
+
+        <article class="reveal content-card">
+            <h2 class="mb-12 text-center">Revenue in a Cafe</h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <ul class="space-y-6 list-disc pl-8">
+                        <li><strong>Revenue primarily comes from selling coffee, beverages, snacks, and sometimes
+                                merchandise.</strong></li>
+                        <li><strong>Pricing strategy must cover both fixed and variable costs plus profit
+                                margin.</strong></li>
+                        <li><strong>Additional revenue can come from catering, events, or loyalty programs.</strong>
+                        </li>
+                    </ul>
+
+                    <p><strong>Understanding these costs helps in setting prices that ensure profitability and cash flow
+                            management while remaining competitive in the market.</strong></p>
+                </div>
+
+                <div class="space-y-10">
+                    <div class="video-container">
+                        <div class="video-wrapper"><iframe class="yt-standard" allowfullscreen="" loading="lazy"
+                                src="https://www.youtube.com/embed/nHeKR4kogX8?rel=0"></iframe></div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <!-- INTERACTIVE ACTIVITY -->
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 to-orange-50">
+            <div class="text-center space-y-10">
+                <h2 class="text-5xl text-amber-900">Chapter 2 Activity</h2>
+
+                <p class="text-2xl max-w-3xl mx-auto">Build Your Own Caf&eacute; Cost &amp; Revenue Model</p>
+
+                <div class="max-w-4xl mx-auto bg-white/95 rounded-3xl p-10 shadow-2xl border-4 border-amber-600">
+                    <p class="mb-8 text-amber-800">Fill in realistic numbers for your dream caf&eacute; (monthly basis)
+                    </p>
+                    <!-- === NEW FORMULA EXPLANATION BOX === -->
+
+                    <div class="mb-12 p-8 bg-amber-100/80 rounded-2xl border-2 border-amber-500">
+                        <h3 class="text-2xl text-amber-800 mb-6 text-center">How We Calculate Your Caf&eacute; Magic
+                            Numbers</h3>
+
+                        <div class="space-y-6 text-lg text-amber-900">
+                            <p><strong>1. Total Fixed Costs</strong> = Rent + Salaries + Insurance/Misc<br />
+                                <span class="text-base italic">(These are your &ldquo;money out&rdquo; costs that stay
+                                    the same every month, no matter how many customers you have)</span>
+                            </p>
+
+                            <p><strong>2. Contribution per Customer</strong> = Average Bill per Customer &minus;
+                                Variable Cost per Customer<br />
+                                <span class="text-base italic">(This is the money left from each sale after paying for
+                                    ingredients, cups, etc. &mdash; it helps cover fixed costs and profit)</span>
+                            </p>
+
+                            <p><strong>3. Break-even Customers (monthly)</strong> = Total Fixed Costs &divide;
+                                Contribution per Customer<br />
+                                <span class="text-base italic">(The number of customers you need just to cover all costs
+                                    &mdash; no profit yet)</span>
+                            </p>
+
+                            <p><strong>4. Customers Needed for Your Profit Goal (monthly)</strong> = (Total Fixed Costs
+                                + Target Profit) &divide; Contribution per Customer<br />
+                                <span class="text-base italic">(Adds your desired profit on top of covering
+                                    costs)</span>
+                            </p>
+
+                            <p><strong>5. Daily Targets</strong> &asymp; Monthly Customers &divide; 30<br />
+                                <span class="text-base italic">(Your practical daily &ldquo;magic number&rdquo; to aim
+                                    for)</span>
+                            </p>
+
+                            <p class="text-center mt-6 text-amber-800 font-medium text-xl">That daily number is how many
+                                coffees you need to sell to make your caf&eacute; dream profitable!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-10 text-left"><!-- MONEY OUT (Fixed + Variable per customer) -->
+                        <div class="space-y-6">
+                            <h3 class="text-2xl text-amber-700">Money Out</h3>
+
+                            <ul class="space-y-4">
+                                <li>Rent: <input
+                                        class="w-40 px-4 py-2 border border-amber-400 rounded-lg focus:outline-none focus:ring-4 focus:ring-amber-300"
+                                        fdprocessedid="wn9qbj" id="rent" placeholder="50000" type="number" /></li>
+                                <li>Salaries (4 staff): <input
+                                        class="w-40 px-4 py-2 border border-amber-400 rounded-lg focus:outline-none focus:ring-4 focus:ring-amber-300"
+                                        fdprocessedid="7f6w2" id="salaries" placeholder="120000" type="number" /></li>
+                                <li>Insurance + Misc fixed: <input
+                                        class="w-40 px-4 py-2 border border-amber-400 rounded-lg focus:outline-none focus:ring-4 focus:ring-amber-300"
+                                        fdprocessedid="k0u4w" id="misc" placeholder="25000" type="number" /></li>
+                                <li>Variable cost per customer: <input
+                                        class="w-40 px-4 py-2 border border-amber-400 rounded-lg focus:outline-none focus:ring-4 focus:ring-amber-300"
+                                        fdprocessedid="gl75f2" id="varCost" placeholder="60" type="number" /></li>
+                            </ul>
+
+                            <p class="mt-4 text-amber-900">Total Fixed Costs: <span id="totalFixed">₹1,95,000</span></p>
+                        </div>
+                        <!-- MONEY IN -->
+
+                        <div class="space-y-6">
+                            <h3 class="text-2xl text-amber-700">Money In</h3>
+
+                            <ul class="space-y-4">
+                                <li>Avg bill per customer: <input
+                                        class="w-40 px-4 py-2 border border-amber-400 rounded-lg focus:outline-none focus:ring-4 focus:ring-amber-300"
+                                        fdprocessedid="up608" id="avgBill" placeholder="180" type="number" /></li>
+                                <li>Target monthly profit: <input
+                                        class="w-40 px-4 py-2 border border-amber-400 rounded-lg focus:outline-none focus:ring-4 focus:ring-amber-300"
+                                        fdprocessedid="7hchdl" id="targetProfit" placeholder="100000" type="number" />
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Buttons -->
+
+                    <div class="flex justify-center gap-6 mt-10"><button
+                            class="px-10 py-4 bg-amber-600 hover:bg-amber-700 text-white text-xl rounded-xl shadow-lg transform hover:scale-105 transition"
+                            fdprocessedid="yu5h2u" id="calculateBtn">Calculate</button><button
+                            class="px-10 py-4 bg-gray-600 hover:bg-gray-700 text-white text-xl rounded-xl shadow-lg transform hover:scale-105 transition"
+                            fdprocessedid="k2vcq" onclick="resetForm()">Reset</button></div>
+                    <!-- Result Box -->
+
+                    <div class="mt-12 p-10 bg-amber-900/95 rounded-3xl text-amber-50 opacity-0 transition-opacity duration-700"
+                        id="resultBox" style="opacity: 1;">
+                        <p class="text-2xl text-center mb-4">Your Caf&eacute; Magic Numbers</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                            <div>
+                                <p class="opacity-90">Break-even (monthly)</p>
+
+                                <p id="breakEvenMonthly">1,625 customers</p>
+
+                                <p class="text-sm">(&asymp; <span id="breakEvenDaily">54</span> per day)</p>
+                            </div>
+
+                            <div>
+                                <p class="opacity-90">To hit your profit goal</p>
+
+                                <p id="profitCustomers">2,459 customers</p>
+
+                                <p class="text-sm">(&asymp; <span id="profitDaily">82</span> per day)</p>
+                            </div>
+
+                            <div>
+                                <p>Your Daily Target</p>
+
+                                <p class="text-6xl text-amber-300" id="magicNumber">82</p>
+                            </div>
+                        </div>
+
+                        <p class="text-center mt-8 italic">That&rsquo;s how many customers you need every single day to
+                            make your caf&eacute; dream come true!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        }
+    };
+
+    // Activity Calculator – SCROLL ONLY ON CALCULATE BUTTON
+    function calculateAndScroll() {
+        const rent = parseFloat(document.getElementById('rent').value) || 50000;
+        const salaries = parseFloat(document.getElementById('salaries').value) || 120000;
+        const misc = parseFloat(document.getElementById('misc').value) || 25000;
+        const avgBill = parseFloat(document.getElementById('avgBill').value) || 180;
+        const varCost = parseFloat(document.getElementById('varCost').value) || 60;
+        const targetProfit = parseFloat(document.getElementById('targetProfit').value) || 100000;
+
+        const totalFixed = rent + salaries + misc;
+        const contribution = avgBill - varCost;
+
+        const breakEvenMonthly = contribution > 0 ? Math.ceil(totalFixed / contribution) : 0;
+        const breakEvenDaily = Math.round(breakEvenMonthly / 30);
+
+        const profitMonthly = contribution > 0 ? Math.ceil((totalFixed + targetProfit) / contribution) : 0;
+        const profitDaily = Math.round(profitMonthly / 30);
+
+        document.getElementById('totalFixed').textContent = `₹${totalFixed.toLocaleString('en-IN')}`;
+        document.getElementById('breakEvenMonthly').textContent = `${breakEvenMonthly.toLocaleString('en-IN')} customers`;
+        document.getElementById('breakEvenDaily').textContent = breakEvenDaily;
+        document.getElementById('profitCustomers').textContent = `${profitMonthly.toLocaleString('en-IN')} customers`;
+        document.getElementById('profitDaily').textContent = profitDaily;
+        document.getElementById('magicNumber').textContent = profitDaily;
+
+        const resultBox = document.getElementById('resultBox');
+        resultBox.style.opacity = '1';
+
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function calculate() {
+        const rent = parseFloat(document.getElementById('rent').value) || 50000;
+        const salaries = parseFloat(document.getElementById('salaries').value) || 120000;
+        const misc = parseFloat(document.getElementById('misc').value) || 25000;
+        const avgBill = parseFloat(document.getElementById('avgBill').value) || 180;
+        const varCost = parseFloat(document.getElementById('varCost').value) || 60;
+        const targetProfit = parseFloat(document.getElementById('targetProfit').value) || 100000;
+
+        const totalFixed = rent + salaries + misc;
+        const contribution = avgBill - varCost;
+
+        const breakEvenMonthly = contribution > 0 ? Math.ceil(totalFixed / contribution) : 0;
+        const breakEvenDaily = Math.round(breakEvenMonthly / 30);
+
+        const profitMonthly = contribution > 0 ? Math.ceil((totalFixed + targetProfit) / contribution) : 0;
+        const profitDaily = Math.round(profitMonthly / 30);
+
+        document.getElementById('totalFixed').textContent = `₹${totalFixed.toLocaleString('en-IN')}`;
+        document.getElementById('breakEvenMonthly').textContent = `${breakEvenMonthly.toLocaleString('en-IN')} customers`;
+        document.getElementById('breakEvenDaily').textContent = breakEvenDaily;
+        document.getElementById('profitCustomers').textContent = `${profitMonthly.toLocaleString('en-IN')} customers`;
+        document.getElementById('profitDaily').textContent = profitDaily;
+        document.getElementById('magicNumber').textContent = profitDaily;
+
+        document.getElementById('resultBox').style.opacity = '1';
+    }
+
+    function resetForm() {
+        document.querySelectorAll('input').forEach(input => input.value = '');
+        document.getElementById('totalFixed').textContent = '₹1,95,000';
+        document.getElementById('resultBox').style.opacity = '0';
+    }
+
+    document.querySelectorAll('input').forEach(input => input.addEventListener('input', calculate));
+
+    document.getElementById('calculateBtn').addEventListener('click', calculateAndScroll);
+
+    calculate();
+</script>
+
+<!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector('.zoom-img');
+
+    document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+        if(!img.closest('button') && !img.closest('.flip-card')) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zoomImg.src = img.src;
+                overlay.classList.add('active');
+            });
+        }
+    });
+
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.position = 'absolute';
+        iframe.style.top = '0';
+        iframe.style.left = '0';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.margin = 'auto';
+    });
+    document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+        wrapper.style.margin = '0 auto';
+        wrapper.style.display = 'block';
+    });
+});
+</script>

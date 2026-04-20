@@ -1,0 +1,1016 @@
+<div>
+    <div>
+        <div>
+            <div>
+                <div>
+                    <div>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/gif1.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+        width: 100%;
+    }
+
+    /* REDUCED PADDING & MARGIN IN CONTENT CARDS */
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 0.5rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    /* REMOVE EXTRA BOTTOM SPACE IN ALL CONTENT CARDS */
+    .content-card>*:last-child,
+    .content-card>div:last-child>*:last-child,
+    .content-card>p:last-child,
+    .content-card>ul:last-child,
+    .content-card>ol:last-child,
+    .content-card>.grid:last-child {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .media-wrapper {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid rgba(180, 140, 80, 0.35);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .media-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1rem auto;
+        padding: 0 15px;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* FONT SIZES – CONSISTENT WITH PREVIOUS CHAPTERS */
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    .content-card h2,
+    .content-card h3 {
+        font-size: clamp(20px, 3vw, 30px) !important;
+    }
+
+    p,
+    li,
+    ul,
+    ol,
+    div {
+        font-size: clamp(14px, 1.6vw, 16px) !important;
+        line-height: 1.8 !important;
+    }
+
+    /* SUBTITLE IN HEADER – 22PX */
+    .header-subtitle {
+        font-size: clamp(16px, 2.2vw, 22px) !important;
+    }
+
+    /* NO BOLD – ONLY LIGHT EMPHASIS */
+    * {
+        font-weight: normal !important;
+    }
+
+    strong {
+        font-weight: 500 !important;
+    }
+
+    /* REDUCED BOTTOM SPACING BEFORE FOOTER – PERMANENT */
+    main {
+        padding-bottom: 4rem !important;
+    }
+
+    main>div {
+        space-y-12: true;
+    }
+
+    /* ACTIVITY SELECT & INPUT */
+    .activity-select,
+    .activity-input {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 20px;
+        border: 4px solid #d97706;
+        border-radius: 20px;
+        background: white;
+    }
+
+    .activity-select:focus,
+    .activity-input:focus {
+        outline: none;
+        border-color: #f59e0b;
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.3);
+    }
+
+    .activity-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+        background-position: right 20px center;
+        background-repeat: no-repeat;
+        background-size: 16px;
+    }
+
+    /* REDUCED ACTIVITY BUTTON SIZE */
+    #calculateBtn {
+        padding: 12px 32px !important;
+        font-size: 24px !important;
+    }
+
+    /* AUDIO CONTAINER – UNTOUCHED */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    audio::-webkit-media-controls-panel {
+        background-color: #E6E6FA;
+        border-radius: 12px;
+    }
+
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-timeline,
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display,
+    audio::-webkit-media-controls-volume-slider {
+        filter: hue-rotate(240deg) saturate(1.2);
+    }
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+        #gustoraFullscreenBtn {
+            width: 48px;
+            height: 48px;
+            top: 12px;
+            right: 12px;
+        }
+        #gustoraFullscreenBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #backToTopBtn {
+            width: 44px;
+            height: 44px;
+            bottom: 16px;
+            right: 16px;
+        }
+        #backToTopBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #progress-container {
+            width: 10px;
+            right: 6px;
+            height: 28vh;
+        }
+        header {
+            min-height: 45vh;
+        }
+        .content-card {
+            border-radius: 1.2rem;
+            margin: 0 auto;
+        }
+        .content-card::before {
+            border-radius: 1.2rem;
+        }
+        .video-wrapper {
+            border-radius: 1rem;
+            border-width: 3px;
+        }
+        .media-wrapper {
+            border-radius: 0.8rem;
+        }
+    }
+
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+<!-- FULLSCREEN BUTTON -->
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+<!-- BACK TO TOP BUTTON -->
+
+<div id="backToTopBtn" style="display: flex;"><svg fill="none" stroke="currentColor" stroke-width="3"
+        viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar" style="transform: scaleY(0.196295);">&nbsp;</div>
+</div>
+
+<header><img alt="Competition" src="/s/articles/6931543fe4ce2a29a7e10c11/images/gtgtgtggtt.jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6">Module 3 &middot; Cafe
+            Foundations</div>
+
+        <h1 class="leading-tight">Chapter 2&ndash; <span class="text-amber-200">Analysis &amp; Planning</span><br />
+            <span class="header-subtitle">The #1 Skill That Separates Winners from Failures</span>
+        </h1>
+    </div>
+</header>
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script><!-- AUDIO – UNTOUCHED -->
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe3.2.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-16">
+    <div class="max-w-6xl mx-auto px-6 space-y-12"><!-- HERO IMAGE -->
+        <section class="reveal">
+            <div class="max-w-5xl mx-auto">
+                <div class="content-card !p-0 overflow-hidden">
+                    <div class="media-wrapper"><img alt="Competitive Landscape 2025"
+                            src="/s/articles/6933b6dad0bfce52dbf7953c/images/unnamed (9).png"
+                            style="width: 1356px; height: 1755px;" /></div>
+                </div>
+            </div>
+        </section>
+        <!-- VIDEO -->
+
+        <section class="reveal content-card text-center">
+            <div class="space-y-8">
+                <h2 class="mb-8">Watch This First</h2>
+
+                <p class="max-w-4xl mx-auto"><strong>The #1 skill that separates failing cafes from million-rupee
+                        successes.</strong></p>
+
+                <div class="video-container max-w-5xl mx-auto">
+                    <div class="video-wrapper"><iframe class="yt-standard" allowfullscreen="" loading="lazy"
+                            src="https://www.youtube.com/embed/_1qCkJxMC4A?rel=0&amp;start=0&amp;end=399"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- COMPETITIVE LANDSCAPE -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">Competitive Landscape in India 2025</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Many local, international, and global players compete for market share in
+                India&rsquo;s cafe market. Big chains like <strong>Cafe Coffee Day, Starbucks, Barista, Costa
+                    Coffee</strong> dominate urban areas. Newer players like <strong>Third Wave Coffee</strong> plan to
+                open 150 cafes by March 2025.<br />
+                <br />
+                Tier 1 cities see intense competition, while remote areas have fewer options. Many cafe chains now
+                target Tier 2 and Tier 3 cities that show untapped potential. Independent outlets still lead the market
+                with about <strong>77% market share in 2024</strong>. Most of these operate in metropolitan
+                cities.<br />
+                <br />
+                Starting a cafe in India requires the right location, quality products, and excellent service. These
+                factors help you stand out from competitors.
+            </p>
+        </section>
+        <!-- DEFINE YOUR USP -->
+
+        <section class="reveal content-card">
+            <h2 class="mb-10 text-center">1. Defining Your Cafe Concept and USP</h2>
+
+            <div class="grid lg:grid-cols-2 gap-0 items-center"><img alt="Define Your USP"
+                    class="w-full rounded-l-3xl object-cover"
+                    src="/s/articles/6933b6dad0bfce52dbf7953c/images/image-20251206102412-2.png" />
+                <div class="p-6 lg:p-10 space-y-10">
+                    <p>Your <strong>unique selling proposition (USP)</strong> helps your cafe stand out from other
+                        competitors in the market. Your USP should quickly answer your customers&rsquo; questions about
+                        your business.</p>
+
+                    <ul class="space-y-6">
+                        <li class="flex items-center gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0"
+                                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2"></path>
+                            </svg><strong>Choose your cafe type</strong> &mdash; specialty, quick-service, co-working
+                        </li>
+                        <li class="flex items-center gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0"
+                                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2"></path>
+                            </svg><strong>Study competitors</strong> &mdash; pricing, menu, vibe, reviews</li>
+                        <li class="flex items-center gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0"
+                                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2" stroke-width="2"></path>
+                            </svg><strong>Plan revenue streams</strong> &mdash; food, events, merch</li>
+                        <li class="flex items-center gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0"
+                                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2"></path>
+                            </svg><strong>Set clear goals</strong> &mdash; footfall, AOV, profit</li>
+                    </ul>
+
+                    <p class="italic text-amber-900">&ldquo;There are 100 places for great coffee. What else will you
+                        give them?&rdquo;</p>
+                </div>
+            </div>
+        </section>
+        <!-- FINANCIAL GOALS -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">2. Setting Realistic Financial Goals</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Setting achievable financial targets gives you a clear path to success.
+                Your first steps should include:<br />
+                <br />
+                1. Creating revenue projections based on menu prices, expected customer volume, and average spending per
+                customer<br />
+                2. Finding your break-even point&mdash;when revenue covers all expenses<br />
+                3. Making a clear timeline for expected profitability<br />
+                <br />
+                Most new cafes take between <strong>6 months to several years</strong> to break even, based on their
+                business model.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-amber-400"><img
+                        class="w-full h-48 object-cover"
+                        src="/s/articles/693a4c6d0e8fbf6b2163e290/images/download (2).png" />
+                    <div class="p-8">
+                        <h3 class="text-2xl text-amber-900 mb-3">Revenue Projections</h3>
+
+                        <p>Daily customers &times; avg bill &times; 30 days</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-orange-500"><img
+                        class="w-full h-48 object-cover"
+                        src="/s/articles/693a4c6d0e8fbf6b2163e290/images/images (2).jpeg" />
+                    <div class="p-8">
+                        <h3 class="text-2xl text-orange-900 mb-3">Break-Even Point</h3>
+
+                        <p>When revenue = all expenses</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-amber-700"><img
+                        class="w-full h-48 object-cover"
+                        src="/s/articles/693a4c6d0e8fbf6b2163e290/images/download (26).jpeg" />
+                    <div class="p-8">
+                        <h3 class="text-2xl text-amber-900 mb-3">Profit Timeline</h3>
+
+                        <p>Most cafes break even in 6&ndash;24 months</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- STARTUP COSTS (NEW ALIGNED VERSION) -->
+
+        <section class="reveal content-card">
+            <h2 class="mb-10 text-center">3. Calculating Startup &amp; Operational Costs</h2>
+
+            <div class="grid lg:grid-cols-2 gap-0 items-center"><img alt="Startup Costs"
+                    class="w-full rounded-l-3xl object-cover"
+                    src="/s/articles/6933b6dad0bfce52dbf7953c/images/image-20251206102412-3.png" />
+                <div class="p-8 lg:p-12">
+                    <div
+                        class="bg-gradient-to-br from-amber-600 to-orange-700 text-white rounded-3xl p-8 text-center shadow-2xl mb-8">
+                        <p class="text-7xl" styles="font-size:22px;"><strong>₹5&ndash;25 Lakhs</strong></p>
+
+                        <p class="text-2xl mt-4">Average Startup Cost in India</p>
+                    </div>
+
+                    <ul class="space-y-4">
+                        <li>&bull; Rent + Deposit: ₹1&ndash;3L</li>
+                        <li>&bull; Equipment: ₹2&ndash;5L</li>
+                        <li>&bull; Furniture &amp; Interiors: ₹1&ndash;3L</li>
+                        <li>&bull; Inventory: ₹50k&ndash;1.5L</li>
+                        <li>&bull; Licenses: ₹25k&ndash;75k</li>
+                        <li>&bull; Marketing Launch: ₹25k&ndash;1L</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- FUNDING OPTIONS -->
+
+        <section class="reveal content-card">
+            <h2 class="mb-10 text-center">4. Funding Options in 2025</h2>
+
+            <div class="grid lg:grid-cols-2 gap-0 items-center"><img alt="Funding Options"
+                    class="w-full rounded-l-3xl object-cover"
+                    src="/s/articles/6933b6dad0bfce52dbf7953c/images/image-20251206102412-4.png" />
+                <div class="p-8 lg:p-12">
+                    <ol class="space-y-6">
+                        <li class="flex items-center gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0"
+                                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-14 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                                    stroke-width="2"></path>
+                            </svg>Self-funding / Bootstrapping</li>
+                        <li class="flex items-center gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0"
+                                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                                    stroke-width="2"></path>
+                            </svg>Bank &amp; MSME Loans</li>
+                        <li class="flex items-center gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0"
+                                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                                    stroke-width="2"></path>
+                            </svg>Angel Investors</li>
+                        <li class="flex items-center gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0"
+                                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    stroke-width="2"></path>
+                            </svg>Crowdfunding</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        <!-- ACTIVITY: Startup Cost Calculator (Dropdown Version) -->
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 to-orange-50">
+            <div class="text-center space-y-8">
+                <h2 class="text-5xl text-amber-900">Chapter Activity</h2>
+
+                <p class="text-4xl text-amber-800">Startup Cost Calculator</p>
+
+                <p class="text-2xl max-w-5xl mx-auto">Select your options &rarr; Get an instant realistic estimate!</p>
+
+                <div class="max-w-5xl mx-auto bg-white/95 rounded-3xl p-10 shadow-2xl border-4 border-amber-600">
+                    <div class="space-y-10 text-left">
+                        <div class="bg-amber-50/50 rounded-3xl p-6">
+                            <p class="text-2xl text-amber-900 mb-4">1. City Tier</p>
+                            <select class="activity-select" id="cityTier">
+                                <option value="tier1">Tier 1 (Mumbai, Delhi, Bangalore)</option>
+                                <option value="tier2">Tier 2 (Pune, Hyderabad, Ahmedabad)</option>
+                                <option value="tier3">Tier 3 &amp; Smaller Cities</option>
+                            </select>
+                        </div>
+
+                        <div class="bg-amber-50/50 rounded-3xl p-6">
+                            <p class="text-2xl text-amber-900 mb-4">2. Cafe Size</p>
+                            <select class="activity-select" id="size">
+                                <option value="small">Small (300&ndash;600 sq.ft.)</option>
+                                <option value="medium">Medium (600&ndash;1200 sq.ft.)</option>
+                                <option value="large">Large (1200+ sq.ft.)</option>
+                            </select>
+                        </div>
+
+                        <div class="bg-amber-50/50 rounded-3xl p-6">
+                            <p class="text-2xl text-amber-900 mb-4">3. Location Type</p>
+                            <select class="activity-select" id="location">
+                                <option value="highstreet">High Street / Prime</option>
+                                <option value="mall">Inside Mall</option>
+                                <option value="neighborhood">Neighborhood / Upcoming</option>
+                            </select>
+                        </div>
+
+                        <div class="bg-amber-50/50 rounded-3xl p-6">
+                            <p class="text-2xl text-amber-900 mb-4">4. Interior Level</p>
+                            <select class="activity-select" id="interior">
+                                <option value="basic">Basic &amp; Functional</option>
+                                <option value="premium">Premium &amp; Aesthetic</option>
+                                <option value="luxury">Luxury &amp; Instagrammable</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- REDUCED BUTTON SIZE --><button
+                        class="mt-10 px-16 py-4 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 hover:from-purple-700 hover:to-red-700 text-white text-2xl font-black rounded-full shadow-2xl hover:scale-110 transition"
+                        id="calculateBtn">CALCULATE MY COSTS!</button>
+
+                    <div class="mt-12 p-10 bg-amber-900/95 rounded-4xl text-amber-50 hidden" id="costResult">
+                        <p class="text-3xl mb-6">Estimated Startup Cost:</p>
+
+                        <p class="text-7xl font-black text-amber-300 mb-8" id="totalCost">₹0 Lakhs</p>
+
+                        <div class="text-2xl space-y-4" id="breakdown">&nbsp;</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        }
+    };
+
+    // ACTIVITY: Startup Cost Calculator (Dropdowns)
+    document.getElementById('calculateBtn').addEventListener('click', () => {
+        const tier = document.getElementById('cityTier').value;
+        const size = document.getElementById('size').value;
+        const location = document.getElementById('location').value;
+        const interior = document.getElementById('interior').value;
+
+        let base = 8; // minimum in lakhs
+
+        if (tier === "tier1") base += 8;
+        else if (tier === "tier2") base += 4;
+
+        if (size === "medium") base += 6;
+        else if (size === "large") base += 12;
+
+        if (location === "highstreet") base += 7;
+        else if (location === "mall") base += 5;
+
+        if (interior === "premium") base += 5;
+        else if (interior === "luxury") base += 10;
+
+        const total = Math.round(base + Math.random() * 4);
+
+        document.getElementById('totalCost').textContent = `₹${total}–${total + 5} Lakhs`;
+
+        const breakdown = `
+      <p>• Rent + Deposit: ₹3–7L</p>
+      <p>• Equipment: ₹3–6L</p>
+      <p>• Interiors & Furniture: ₹2–8L</p>
+      <p>• Inventory + Licenses: ₹1–3L</p>
+      <p>• Marketing & Misc: ₹1–3L</p>
+    `;
+        document.getElementById('breakdown').innerHTML = breakdown;
+
+        document.getElementById('costResult').classList.remove('hidden');
+
+        confetti({ particleCount: 600, spread: 120, origin: { y: 0.6 } });
+    });
+</script>
+
+<!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector('.zoom-img');
+
+    document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+        if(!img.closest('button') && !img.closest('.flip-card')) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zoomImg.src = img.src;
+                overlay.classList.add('active');
+            });
+        }
+    });
+
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.position = 'absolute';
+        iframe.style.top = '0';
+        iframe.style.left = '0';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.margin = 'auto';
+    });
+    document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+        wrapper.style.margin = '0 auto';
+        wrapper.style.display = 'block';
+    });
+});
+</script>

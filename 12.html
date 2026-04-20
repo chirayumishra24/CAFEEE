@@ -1,0 +1,1136 @@
+<div>
+    <div>
+        <div>
+            <div>
+                <div>
+                    <div>
+                        <div>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/gif1.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+        width: 100%;
+    }
+
+    /* REDUCED PADDING & MARGIN IN CONTENT CARDS */
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 0.5rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    /* REMOVE EXTRA BOTTOM SPACE IN ALL CONTENT CARDS */
+    .content-card>*:last-child,
+    .content-card>div:last-child>*:last-child,
+    .content-card>p:last-child,
+    .content-card>ul:last-child,
+    .content-card>ol:last-child,
+    .content-card>.grid:last-child {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .media-wrapper {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid rgba(180, 140, 80, 0.35);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .media-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* FONT SIZES – CONSISTENT WITH PREVIOUS CHAPTERS */
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    .content-card h2,
+    .content-card h3 {
+        font-size: clamp(20px, 3vw, 30px) !important;
+    }
+
+    p,
+    li,
+    ul,
+    ol,
+    div {
+        font-size: clamp(14px, 1.6vw, 16px) !important;
+        line-height: 1.8 !important;
+    }
+
+    /* SUBTITLE IN HEADER – 22PX */
+    .header-subtitle {
+        font-size: clamp(16px, 2.2vw, 22px) !important;
+    }
+
+    /* NO BOLD – ONLY LIGHT EMPHASIS */
+    * {
+        font-weight: normal !important;
+    }
+
+    strong {
+        font-weight: 500 !important;
+    }
+
+    /* REDUCED BOTTOM SPACING BEFORE FOOTER – PERMANENT */
+    main {
+        padding-bottom: 4rem !important;
+    }
+
+    main>div {
+        space-y-12: true;
+    }
+
+    /* AUDIO CONTAINER – UNTOUCHED */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    audio::-webkit-media-controls-panel {
+        background-color: #E6E6FA;
+        border-radius: 12px;
+    }
+
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-timeline,
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display,
+    audio::-webkit-media-controls-volume-slider {
+        filter: hue-rotate(240deg) saturate(1.2);
+    }
+
+    /* REDUCED SVG SIZES IN ACTIVITY */
+    .activity-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Reduced from 80px */
+    .key-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .key-unlocked {
+        width: 56px;
+        height: 56px;
+    }
+
+    /* SMALLER FONT IN QUESTION MODAL */
+    #questionModal h3 {
+        font-size: 28px !important;
+    }
+
+    #questionModal button {
+        font-size: 20px !important;
+        padding: 12px 24px !important;
+    }
+
+    #options button {
+        font-size: 20px !important;
+        padding: 14px !important;
+    }
+
+    
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+        margin: 0 auto;
+        display: block;
+    }
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+        #gustoraFullscreenBtn {
+            width: 48px;
+            height: 48px;
+            top: 12px;
+            right: 12px;
+        }
+        #gustoraFullscreenBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #backToTopBtn {
+            width: 44px;
+            height: 44px;
+            bottom: 16px;
+            right: 16px;
+        }
+        #backToTopBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+        #progress-container {
+            width: 10px;
+            right: 6px;
+            height: 28vh;
+        }
+        header {
+            min-height: 45vh;
+        }
+        .content-card {
+            border-radius: 1.2rem;
+            margin: 0 auto;
+        }
+        .content-card::before {
+            border-radius: 1.2rem;
+        }
+        
+        .media-wrapper {
+            border-radius: 0.8rem;
+        }
+    }
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+<!-- FULLSCREEN BUTTON -->
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+<!-- BACK TO TOP BUTTON -->
+
+<div id="backToTopBtn" style="display: flex;"><svg fill="none" stroke="currentColor" stroke-width="3"
+        viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar" style="transform: scaleY(1);">&nbsp;</div>
+</div>
+
+<header><img alt="Legal Requirements"
+        src="/s/articles/6931543fe4ce2a29a7e10c11/images/The Best Patios and Outdoor Dining Restaurants in Los Angeles.jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6">Module 3 &middot; Cafe
+            Foundations</div>
+
+        <h1 class="leading-tight">Chapter 6 &ndash; <span class="text-amber-200">Legal Requirements<br />
+                to Start a Cafe in India</span><br />
+            <span class="header-subtitle">Get These Right or Risk Everything</span>
+        </h1>
+    </div>
+</header>
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" fdprocessedid="j66dyr" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" fdprocessedid="0zl44o" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" fdprocessedid="nkxbc" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" fdprocessedid="er95ie" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script><!-- AUDIO – UNTOUCHED -->
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe3.6.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-16">
+    <div class="max-w-6xl mx-auto px-6 space-y-12"><!-- INTRO -->
+        <section class="reveal">
+            <div class="content-card text-center">
+                <div class="space-y-8">
+                    <p class="text-xl mb-8">Legal compliance is non-negotiable.<br />
+                        <strong>Get these wrong &rarr; heavy fines, forced closure, or jail.</strong><br />
+                        Get them right &rarr; sleep peacefully and scale fast.
+                    </p>
+
+                    <p class="text-2xl max-w-5xl mx-auto">Legal compliance is a crucial step when learning <strong>How
+                            to Start a Cafe Business in India</strong>. Securing the right licenses and permits will
+                        protect your business from penalties and closures that could stop your plans in their tracks.
+                    </p>
+
+                    <div class="media-wrapper max-w-5xl mx-auto"><img alt="Legal Requirements"
+                            src="/s/articles/6936610bdf618011ac5680bc/images/lisc rewq.png" /></div>
+
+                    <div class="max-w-5xl mx-auto my-12">
+                        <div class="relative overflow-hidden rounded-3xl shadow-2xl"><!-- Slides Track -->
+                            <div class="flex transition-transform duration-700 ease-out" id="imageCarouselTrack"
+                                style="transform: translateX(0%);">
+                                <div class="min-w-full flex justify-center"><img
+                                        class="w-full max-h-[80vh] object-contain rounded-3xl"
+                                        src="/s/articles/698302659756266c976019f3/images/get.jpg" /></div>
+
+                                <div class="min-w-full flex justify-center"><img
+                                        class="w-full max-h-[80vh] object-contain rounded-3xl"
+                                        src="/s/articles/698302659756266c976019f3/images/get (1).jpg" /></div>
+
+                                <div class="min-w-full flex justify-center"><img
+                                        class="w-full max-h-[80vh] object-contain rounded-3xl"
+                                        src="/s/articles/698302659756266c976019f3/images/get (2).jpg" /></div>
+
+                                <div class="min-w-full flex justify-center"><img
+                                        class="w-full max-h-[80vh] object-contain rounded-3xl"
+                                        src="/s/articles/698302659756266c976019f3/images/get (3).jpg" /></div>
+
+                                <div class="min-w-full flex justify-center"><img
+                                        class="w-full max-h-[80vh] object-contain rounded-3xl"
+                                        src="/s/articles/698302659756266c976019f3/images/get (4).jpg" /></div>
+
+                                <div class="min-w-full flex justify-center"><img
+                                        class="w-full max-h-[80vh] object-contain rounded-3xl"
+                                        src="/s/articles/698302659756266c976019f3/images/get (5).jpg" /></div>
+                            </div>
+                            <!-- Navigation Buttons --><button class="absolute left-4 top-1/2 -translate-y-1/2
+             bg-white/80 hover:bg-white
+             w-12 h-12 rounded-full shadow-lg
+             flex items-center justify-center text-2xl" id="prevImage">&lsaquo;</button><button class="absolute right-4 top-1/2 -translate-y-1/2
+             bg-white/80 hover:bg-white
+             w-12 h-12 rounded-full shadow-lg
+             flex items-center justify-center text-2xl" id="nextImage">&rsaquo;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 1. BUSINESS REGISTRATION -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">1. Business Registration Process</h2>
+
+            <div class="max-w-5xl mx-auto text-left space-y-6">
+                <p>You need to choose a business structure first. Your options include sole proprietorship, partnership,
+                    Limited Liability Partnership (LLP), or private limited company. Each structure comes with different
+                    tax implications and liability protections. Small cafes work well with proprietorship because
+                    it&rsquo;s simple. Growing cafe chains might find it better to register as a company under the
+                    Companies Act, 2013.</p>
+
+                <p>You&rsquo;ll need proof of identity, address verification, and business location documents to
+                    register. This process creates your cafe&rsquo;s legal identity. It lets you open bank accounts and
+                    sign formal contracts.</p>
+
+                <ul class="space-y-6 mt-8">
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg><strong>Sole Proprietorship</strong> &ndash; simplest, ideal for single cafe</li>
+                    <li class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg><strong>Partnership / LLP / Pvt Ltd</strong> &ndash; better for chains &amp; funding</li>
+                </ul>
+            </div>
+        </section>
+        <!-- 2. FSSAI LICENSE -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">2. FSSAI and Food Safety Licenses</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Every cafe in India must have a Food Safety and Standards Authority of
+                India (FSSAI) license. Your annual turnover determines which of these three FSSAI registrations you
+                need:</p>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-gradient-to-br from-green-600 to-teal-600 text-white rounded-3xl p-8 shadow-2xl">
+                    <p class="text-4xl">Basic Registration</p>
+
+                    <p class="mt-2">For cafes with turnover up to Rs. 12 lakhs</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-amber-600 to-orange-600 text-white rounded-3xl p-8 shadow-2xl">
+                    <p class="text-4xl">State License</p>
+
+                    <p class="mt-2">For businesses with turnover between Rs. 12 lakhs and Rs. 20 crores</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-red-700 to-pink-700 text-white rounded-3xl p-8 shadow-2xl">
+                    <p class="text-4xl">Central License</p>
+
+                    <p class="mt-2">For operations exceeding Rs. 20 crores in annual turnover</p>
+                </div>
+            </div>
+
+            <p class="mt-10 text-red-600">Breaking FSSAI rules can lead to penalties up to Rs. 5 lakhs and jail time up
+                to six months.</p>
+        </section>
+        <!-- 3. GST -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">3. GST Registration and Tax Compliance</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">Your cafe needs GST registration when annual turnover crosses Rs. 40
+                lakhs (Rs. 20 lakhs for special category states). Restaurants currently pay 5% GST without input tax
+                credit. The rate jumps to 18% for restaurants in hotels with room rates above Rs. 7,500.<br />
+                <br />
+                Each business location gets its own GSTIN. This means you need separate registrations if you have
+                outlets in different states. You must file three monthly returns by the 10th, 15th, and 20th of each
+                month. There&rsquo;s also an annual return due by December 31st.
+            </p>
+        </section>
+        <!-- 4. LABOUR LAWS -->
+
+        <section class="reveal content-card text-center">
+            <h2 class="mb-10">4. Employment and Labor Regulations</h2>
+
+            <p class="max-w-5xl mx-auto mb-10">The Shops and Establishments Act sets rules for your cafe&rsquo;s working
+                conditions, including work hours, leaves, and holidays. Your staff can&rsquo;t work more than five
+                continuous hours without a 30-minute break or exceed nine hours daily.<br />
+                <br />
+                You must follow minimum wage rules and keep proper attendance and leave records. Cafes with more than 20
+                employees need to implement Employee Provident Fund (EPF). Those with 10+ employees should provide
+                gratuity benefits after five years of continuous service.<br />
+                <br />
+                Clear employment agreements help avoid disputes. Make sure they spell out roles, responsibilities, and
+                benefits.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-10 mt-10">
+                <div class="space-y-6">
+                    <p class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>Max 9 hrs/day, 30-min break after 5 hrs</p>
+
+                    <p class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>Minimum wages as per state rules</p>
+
+                    <p class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>EPF for 20+ employees</p>
+
+                    <p class="flex gap-5"><svg class="w-10 h-10 text-amber-700 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>Gratuity after 5 yrs (10+ employees)</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-amber-600 to-red-600 text-white rounded-3xl p-10 shadow-2xl"><svg
+                        class="w-20 h-20 mx-auto mb-6" fill="none" stroke="currentColor" stroke-width="2"
+                        viewbox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 8v8m-4-4h8"></path>
+                    </svg>
+
+                    <p>Keep records ready &mdash; inspector can visit anytime!</p>
+                </div>
+            </div>
+        </section>
+        <!-- ORIGINAL GAMIFIED ACTIVITY – REDUCED SVG & FONT SIZES -->
+
+        <section class="reveal content-card bg-gradient-to-br from-amber-50 via-orange-50 to-red-50">
+            <div class="text-center space-y-8">
+                <h2 class="text-5xl md:text-6xl text-amber-900">Chapter Activity: Legal Escape Room!</h2>
+
+                <p class="text-3xl md:text-4xl text-amber-800 mb-8 px-6">Your cafe is locked! Collect 6 golden keys to
+                    open it!</p>
+
+                <p class="text-lg md:text-xl max-w-4xl mx-auto text-amber-900 italic mb-12 px-6">Test your knowledge
+                    from this chapter! Each correct answer earns you a golden key. Collect all 6 to reveal your ideal
+                    cafe location and celebrate with confetti! Click on the below cards to get the options of the
+                    question written in the card.</p>
+                <!-- Keys Counter -->
+
+                <div class="mb-12">
+                    <p class="text-3xl text-amber-900 mb-6">Keys Collected:</p>
+
+                    <div class="flex justify-center gap-6 flex-wrap">
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="1"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path>
+                                <path d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="2"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path>
+                                <path d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="3"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path>
+                                <path d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="4"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path>
+                                <path d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="5"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path>
+                                <path d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path>
+                            </svg></div>
+
+                        <div class="key w-16 h-16 bg-gray-200 rounded-2xl flex items-center justify-center"
+                            data-key="6"><svg class="key-icon text-gray-600" fill="none" stroke="currentColor"
+                                stroke-width="2" viewbox="0 0 24 24">
+                                <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path>
+                                <path d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path>
+                            </svg></div>
+                    </div>
+                </div>
+                <!-- Question Cards -->
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(1)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"></path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Which license is for food safety?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(2)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path
+                                d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z">
+                            </path>
+                            <path
+                                d="M12 2C6.48 2 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8 8z">
+                            </path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">When do you need GST?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(3)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path
+                                d="M17.657 6.343a8 8 0 010 11.314l-5.657 5.657a8 8 0 01-11.314 0 8 8 0 010-11.314l5.657-5.657a8 8 0 0111.314 0z">
+                            </path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Who needs Fire NOC?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(4)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 8v4l3 3"></path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Max working hours per day?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(5)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path d="M9 19l-7-7 7-7M21 19l-7-7 7-7"></path>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Music license needed?</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border-4 border-amber-400 hover:scale-105 transition cursor-pointer"
+                        onclick="showQuestion(6)"><svg class="activity-icon mx-auto mb-6 text-amber-700" fill="none"
+                            stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+
+                        <p class="text-xl text-amber-900">Who needs EPF?</p>
+                    </div>
+                </div>
+                <!-- Question Modal -->
+
+                <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden" id="questionModal">
+                    <div class="bg-white rounded-4xl p-12 max-w-3xl text-center shadow-2xl mx-4">
+                        <h3 class="text-4xl text-amber-900 mb-8" id="questionText">&nbsp;</h3>
+
+                        <div class="grid grid-cols-1 gap-6" id="options">&nbsp;</div>
+                        <button class="mt-10 px-14 py-4 bg-gray-600 hover:bg-gray-700 text-white text-xl rounded-2xl"
+                            onclick="document.getElementById('questionModal').classList.add('hidden')">Close</button>
+                    </div>
+                </div>
+                <!-- CONGRATULATIONS POPUP -->
+
+                <div class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 hidden" id="congratsModal">
+                    <div class="bg-white rounded-4xl p-16 max-w-4xl text-center shadow-2xl">
+                        <h2 class="text-6xl text-amber-900 mb-6">CONGRATULATIONS!</h2>
+                        <!-- FIXED TROPHY (25% SIZE, NO BOUNCE) -->
+
+                        <div class="flex justify-center my-6"><svg aria-hidden="true" class="w-32 h-32 drop-shadow-xl"
+                                viewbox="0 0 512 512">
+                                <path
+                                    d="M128 32h256v64h64v96c0 70.7-57.3 128-128 128h-16c-9.4 18.8-25.6 34.9-44.6 44.2V400h96v48H160v-48h96V364.2c-19-9.3-35.2-25.4-44.6-44.2h-16c-70.7 0-128-57.3-128-128V96h64V32z"
+                                    fill="#f5c542"></path>
+                            </svg></div>
+
+                        <p class="text-3xl mb-10">You are 100% legally ready to launch your cafe!</p>
+                        <button class="px-20 py-6 bg-gradient-to-r from-amber-600 to-red-600
+           hover:from-amber-700 hover:to-red-700
+           text-white text-3xl rounded-3xl shadow-2xl transition"
+                            onclick="document.getElementById('congratsModal').classList.add('hidden')">Let&rsquo;s
+                            Launch!</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        }
+    };
+
+    // ORIGINAL LEGAL ESCAPE ROOM ACTIVITY – REDUCED SVG & FONT SIZES
+    let keysCollected = 0;
+    const totalKeys = 6;
+    const questions = [
+        { q: "Which license proves your food is safe to serve?", a: "FSSAI", wrong: ["GST", "Fire NOC", "Trade License"] },
+        { q: "When is GST registration mandatory?", a: "Turnover > ₹40 lakh", wrong: ["₹5 lakh", "₹1 crore", "Never"] },
+        { q: "Who must get a Fire NOC?", a: "Every cafe", wrong: ["Only big cafes", "Only takeaways", "Never"] },
+        { q: "Maximum working hours per day for staff?", a: "9 hours", wrong: ["12 hours", "10 hours", "No limit"] },
+        { q: "Do you need a music license to play songs?", a: "Yes", wrong: ["No", "Only live music", "Only Bollywood"] },
+        { q: "When do you need EPF for employees?", a: "20+ employees", wrong: ["5+ employees", "All cafes", "Never"] }
+    ];
+    function showQuestion(num) {
+        const q = questions[num - 1];
+        document.getElementById('questionText').textContent = q.q;
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+        const all = [q.a, ...q.wrong].sort(() => Math.random() - 0.5);
+        all.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = "block w-full py-4 px-6 bg-amber-100 hover:bg-amber-200 text-xl rounded-2xl mb-4 transition";
+            btn.textContent = opt;
+            btn.onclick = () => {
+                if (opt === q.a) correctAnswer(num);
+                else alert("Wrong! Try again!");
+                document.getElementById('questionModal').classList.add('hidden');
+            };
+            optionsDiv.appendChild(btn);
+        });
+        document.getElementById('questionModal').classList.remove('hidden');
+    }
+    function correctAnswer(num) {
+        keysCollected++;
+        const keyElement = document.querySelector(`.key[data-key="${num}"]`);
+        keyElement.innerHTML = `<svg class="key-unlocked text-yellow-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 12h3v8h14v-8h3z"></path></svg>`;
+        keyElement.classList.add('bg-yellow-400', 'animate-pulse');
+        confetti({ particleCount: 300, spread: 100 });
+        if (keysCollected === totalKeys) {
+            setTimeout(() => {
+                document.getElementById('congratsModal').classList.remove('hidden');
+                confetti({ particleCount: 2500, spread: 180, origin: { y: 0.5 } });
+            }, 800);
+        }
+    }
+    const track = document.getElementById("imageCarouselTrack");
+    const slides = track.children;
+    let index = 0;
+
+    function updateCarousel() {
+        track.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    document.getElementById("nextImage").onclick = () => {
+        index = (index + 1) % slides.length;
+        updateCarousel();
+    };
+
+    document.getElementById("prevImage").onclick = () => {
+        index = (index - 1 + slides.length) % slides.length;
+        updateCarousel();
+    };
+</script>
+
+<!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Lightbox for Images
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+    document.head.appendChild(style);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector('.zoom-img');
+
+    document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+        // Prevent click events on buttons that contain images
+        if(!img.closest('button') && !img.closest('.flip-card')) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                zoomImg.src = img.src;
+                overlay.classList.add('active');
+            });
+        }
+    });
+
+    overlay.addEventListener('click', () => {
+        overlay.classList.remove('active');
+    });
+
+    // 2. Force iframe centering fixes dynamically (Backup for CSS)
+    document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.position = 'absolute';
+        iframe.style.top = '0';
+        iframe.style.left = '0';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.margin = 'auto';
+    });
+    document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+        wrapper.style.margin = '0 auto';
+        wrapper.style.display = 'block';
+    });
+});
+</script>

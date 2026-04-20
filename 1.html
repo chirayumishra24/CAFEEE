@@ -1,0 +1,1025 @@
+<div>
+    <div>
+        <div>
+            <div>
+                <div>
+                    <div>
+                        <div>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<title></title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style type="text/css">
+    :root {
+        --brand-gold: #d4af37;
+        --glow-gold: rgba(255, 215, 0, 0.6);
+        --brand-red: #e1251b;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #3f2a12;
+    }
+
+    .cafe-bg {
+        position: fixed;
+        inset: 0;
+        background: url("/s/articles/69313e05e4ce2a29a7e0fef2/images/gif1.gif") center/cover no-repeat fixed;
+        z-index: -2;
+    }
+
+    .cafe-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(255, 248, 240, 0.28), rgba(101, 67, 33, 0.82));
+        z-index: -1;
+    }
+
+    #progress-container {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 36vh;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        overflow: hidden;
+        z-index: 40;
+        border: 3px solid rgba(251, 191, 36, 0.8);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    #progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, #f59e0b, #fbbf24, #fcd34d);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s ease;
+        box-shadow: 0 0 40px rgba(251, 191, 36, 1);
+    }
+
+    /* GUSTORA FULLSCREEN BUTTON */
+    #gustoraFullscreenBtn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 99999;
+        width: 68px;
+        height: 68px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        animation: gentlePulse 4s infinite ease-in-out;
+    }
+
+    #gustoraFullscreenBtn:hover {
+        transform: scale(1.18) rotate(8deg);
+        box-shadow: 0 20px 50px rgba(170, 138, 0, 0.7), 0 0 50px var(--glow-gold), 0 0 60px var(--brand-red);
+        border-color: var(--brand-red);
+    }
+
+    #gustoraFullscreenBtn svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes gentlePulse {
+
+        0%,
+        100% {
+            box-shadow: 0 10px 30px rgba(170, 138, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 15px 40px rgba(170, 138, 0, 0.6), 0 0 40px rgba(225, 37, 27, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    /* BACK TO TOP BUTTON */
+    #backToTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99998;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--brand-gold), #c9a100);
+        border: 4px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(170, 138, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.5);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+    }
+
+    #backToTopBtn:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(170, 138, 0, 0.8), 0 0 40px var(--glow-gold);
+    }
+
+    #backToTopBtn svg {
+        width: 32px;
+        height: 32px;
+        stroke: #000;
+    }
+
+    header {
+        position: relative;
+        min-height: 70vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff8e7;
+        text-align: center;
+    }
+
+    header img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0.1;
+    }
+
+    header::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+        z-index: 2;
+        backdrop-filter: blur(4px);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1200px;
+        padding: 2rem;
+    }
+
+    .header-content h1 {
+        font-size: clamp(28px, 5vw, 56px);
+        font-weight: normal;
+        text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9);
+        line-height: 1.1;
+    }
+
+    .content-card {
+        position: relative;
+        border-radius: 2.2rem;
+        background: rgba(255, 251, 240, 0.98);
+        backdrop-filter: blur(18px);
+        padding: clamp(1.5rem, 4vw, 3.5rem);
+        overflow: visible;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+        margin: 1rem auto;
+        max-width: 1300px;
+    }
+
+    .content-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 2.2rem;
+        padding: 4px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b, #d97706);
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.7;
+        z-index: -1;
+    }
+
+    .media-wrapper {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        border: 1px solid rgba(180, 140, 80, 0.35);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .media-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+
+
+
+
+
+
+    /* STANDALONE VIDEOS – SAME WIDTH AS CONTENT CARDS (max-width: 1300px) + 16:9 RATIO */
+    .standalone-video {
+        max-width: 1300px;
+        margin: 1.5rem auto;
+        padding: 0 15px;
+    }
+
+    .topic-card {
+        border-radius: 2rem;
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+        cursor: pointer;
+        transition: all 0.4s ease;
+        background: linear-gradient(135deg, #ff9a56, #ff6b6b, #feca57);
+    }
+
+    .topic-card:hover {
+        transform: translateY(-14px);
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7);
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* REDUCED MARGINS */
+    main>div {}
+
+    /* FONT STYLE – CONSISTENT */
+    * {
+        font-weight: normal !important;
+    }
+
+    strong {
+        font-weight: 500 !important;
+    }
+
+    p,
+    li,
+    ul,
+    ol,
+    div {
+        font-size: clamp(14px, 1.6vw, 16px) !important;
+        line-height: 1.8 !important;
+    }
+
+    .content-card h2,
+    .content-card h3 {
+        font-size: clamp(20px, 3vw, 30px) !important;
+    }
+
+    .topic-card h2 {
+        font-size: 25px !important;
+    }
+
+    header h1 {
+        font-size: clamp(28px, 5vw, 56px) !important;
+    }
+
+    /* AUDIO CONTAINER – UNTOUCHED */
+    .audio-container {
+        position: relative;
+        background: url('/s/articles/693931091a5d17157067caf5/images/SBPL.gif') center center no-repeat;
+        background-size: contain;
+        border-radius: 16px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        margin: 1rem auto;
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 1920 / 1080;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #2D2B7E;
+        background: #F5F5FF;
+        height: 50px;
+        padding: 4px;
+        box-shadow: 0 3px 10px rgba(45, 43, 126, 0.3);
+    }
+
+    audio::-webkit-media-controls-panel {
+        background-color: #E6E6FA;
+        border-radius: 12px;
+    }
+
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-timeline,
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display,
+    audio::-webkit-media-controls-volume-slider {
+        filter: hue-rotate(240deg) saturate(1.2);
+    }
+
+
+    .video-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        border: 6px solid rgba(251, 191, 36, 0.6);
+        margin: 0 auto;
+        display: block;
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+        
+        /* Fix squished flex items on mobile */
+        .flex-col > * {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* Ensure video wrappers function cleanly */
+        .video-wrapper iframe {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+        }
+
+        /* VIDEO MOBILE OVERRIDE */
+        iframe.yt-standard {
+            width: 100% !important;
+            height: 240px !important;
+            margin: 0 auto !important;
+        }
+        iframe.yt-short {
+            width: 260px !important;
+            height: 460px !important;
+        }
+        html, body {
+            overflow-x: hidden !important;
+            
+        }
+
+        #gustoraFullscreenBtn {
+            width: 48px;
+            height: 48px;
+            top: 12px;
+            right: 12px;
+        }
+
+        #gustoraFullscreenBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        #backToTopBtn {
+            width: 44px;
+            height: 44px;
+            bottom: 16px;
+            right: 16px;
+        }
+
+        #backToTopBtn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        #progress-container {
+            width: 10px;
+            right: 6px;
+            height: 28vh;
+        }
+
+        header {
+            min-height: 45vh;
+        }
+
+        .content-card {
+            border-radius: 1.2rem;
+            margin: 0 auto;
+        }
+
+        .content-card::before {
+            border-radius: 1.2rem;
+        }
+
+        .media-wrapper {
+            border-radius: 0.8rem;
+        }
+    }
+
+    /* === RESPONSIVE VIDEO STYLES (Desktop + Mobile) === */
+    iframe {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border: 4px solid rgba(251, 191, 36, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        max-width: 100%;
+        background: #000;
+    }
+    iframe.yt-short {
+        width: 260px;
+        height: 462px;
+    }
+    iframe.yt-standard {
+        width: 700px;
+        height: 394px;
+    }
+
+</style>
+<div class="cafe-bg">&nbsp;</div>
+
+<div class="cafe-overlay">&nbsp;</div>
+<!-- GUSTORA FULLSCREEN BUTTON -->
+
+<div id="gustoraFullscreenBtn"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="2.6" viewbox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg></div>
+<!-- BACK TO TOP BUTTON -->
+
+<div id="backToTopBtn" style="display: none;"><svg fill="none" stroke="currentColor" stroke-width="3"
+        viewbox="0 0 24 24">
+        <path d="M12 19V5m-7 7l7-7 7 7"></path>
+    </svg></div>
+
+<div id="progress-container">
+    <div id="progress-bar" style="transform: scaleY(0);">&nbsp;</div>
+</div>
+
+<header><img alt="Cozy café interior"
+        src="/s/articles/6931543fe4ce2a29a7e10c11/images/Free Barista preparing coffee Photo - Barista, Coffee, Cafe _ Download at StockCake (1).jpeg" />
+    <div class="header-content mx-auto px-6">
+        <div class="text-sm tracking-[0.5em] uppercase text-amber-100 opacity-95 mb-6"><span
+                style="font-size:22px;">SBPL &middot; How to Run Your Caf&eacute;</span></div>
+
+        <h1 class="leading-tight">Chapter 1.1 &ndash; <span class="text-amber-200">What is a Start-up?</span></h1>
+
+        <p class="mt-8 text-2xl md:text-3xl text-amber-50 max-w-4xl mx-auto"><span style="font-size:22px;">Understand
+                start-ups, entrepreneurship, and business planning &mdash; applied directly to building your own
+                caf&eacute;.</span></p>
+    </div>
+</header>
+<!-- NOTES BUTTON (Mustard Style) --><!-- NOTES BUTTON (Circular Mustard Style) -->
+
+<p><button class="fixed bottom-6 left-6 z-[99999]
+         w-16 h-16 rounded-full
+         bg-[#f4b400]
+         border-4 border-white
+         shadow-[0_0_30px_rgba(244,180,0,0.6)]
+         hover:scale-110 hover:shadow-[0_0_40px_rgba(244,180,0,0.9)]
+         transition-all duration-300
+         flex items-center justify-center" id="notesToggle"><img class="w-8 h-8 drop-shadow-md"
+            src="/s/articles/6971c474348e12598d489e16/images/notes.png" /></button></p>
+
+<div class="fixed bottom-[96px] left-6 z-[99998]
+         w-[360px] max-w-[92vw]
+         rounded-3xl overflow-hidden
+         bg-black/80 backdrop-blur-xl
+         border border-amber-500/40
+         shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+         transform translate-y-8 opacity-0 pointer-events-none
+         transition-all duration-500" id="notesPanel"><!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700/60 to-yellow-500/40">
+        <h3 class="text-amber-200 font-black tracking-wide text-lg">☕ My Notes</h3>
+        <button class="text-amber-100 text-2xl leading-none" id="closeNotes">&times;</button>
+    </div>
+    <!-- Textarea --><textarea class="w-full h-52 p-4 resize-none
+           bg-transparent text-amber-100
+           placeholder:text-amber-300/40
+           outline-none text-base leading-relaxed" id="notesArea"
+        placeholder="Write while you learn..."></textarea><!-- Actions -->
+
+    <div class="flex justify-between items-center px-4 py-3 bg-black/60"><button class="px-4 py-2 rounded-xl
+             bg-red-600/80 hover:bg-red-600
+             text-white font-semibold transition" id="clearNotes">Clear</button><button class="px-4 py-2 rounded-xl
+             bg-amber-500/90 hover:bg-amber-400
+             text-black font-bold transition" id="downloadNotes">Download</button></div>
+</div>
+<script>
+    const notesToggle = document.getElementById("notesToggle");
+    const notesPanel = document.getElementById("notesPanel");
+    const closeNotes = document.getElementById("closeNotes");
+    const notesArea = document.getElementById("notesArea");
+    const clearNotes = document.getElementById("clearNotes");
+    const downloadBtn = document.getElementById("downloadNotes");
+
+    // Load saved notes
+    notesArea.value = localStorage.getItem("cafeNotes") || "";
+
+    // Toggle panel
+    function toggleNotes(open) {
+        notesPanel.classList.toggle("opacity-0", !open);
+        notesPanel.classList.toggle("translate-y-8", !open);
+        notesPanel.classList.toggle("pointer-events-none", !open);
+    }
+
+    notesToggle.addEventListener("click", () => toggleNotes(true));
+    closeNotes.addEventListener("click", () => toggleNotes(false));
+
+    // Auto-save
+    notesArea.addEventListener("input", () => {
+        localStorage.setItem("cafeNotes", notesArea.value);
+    });
+
+    // Clear notes
+    clearNotes.addEventListener("click", () => {
+        if (confirm("Clear all notes?")) {
+            notesArea.value = "";
+            localStorage.removeItem("cafeNotes");
+        }
+    });
+
+    // Download notes
+    downloadBtn.addEventListener("click", () => {
+        const blob = new Blob([notesArea.value], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "my-cafe-notes.txt";
+        link.click();
+    });
+</script>
+
+<div class="audio-container">
+    <audio controls="" controlslist="nodownload" oncontextmenu="return false;">
+        <source src="https://pa2-cmd.github.io/SBPL--How-to-run-your-Own-cafe/cafe1.1.mp3" type="audio/mp3" /> Your
+        browser does not support the audio element.
+    </audio>
+</div>
+
+<main class="relative z-10 pt-20 pb-40">
+    <div class="max-w-6xl mx-auto px-6 space-y-20"><!-- Topic Cards -->
+        <section class="reveal grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="topic-card p-8 text-white" data-scroll="#startup">
+                <h2 class="mb-4">Start-ups 101</h2>
+
+                <p class="opacity-90">Learn what a start-up really is and how it goes beyond &ldquo;just opening a
+                    shop&rdquo;.</p>
+            </div>
+
+            <div class="topic-card p-8 text-white" data-scroll="#entrepreneurship">
+                <h2 class="mb-4">Entrepreneurship</h2>
+
+                <p class="opacity-90">Discover how entrepreneurs think, take risks, and create impact.</p>
+            </div>
+
+            <div class="topic-card p-8 text-white" data-scroll="#business-plan">
+                <h2 class="mb-4">Business Planning</h2>
+
+                <p class="opacity-90">See why a strong business plan is your caf&eacute;&rsquo;s roadmap to growth.</p>
+            </div>
+        </section>
+        <!-- Overview -->
+
+        <section class="reveal content-card" id="overview">
+            <div class="flex flex-col lg:flex-row gap-16 items-start">
+                <div class="flex-1 space-y-8">
+                    <p class="text-sm tracking-[0.28em] uppercase text-amber-700">Chapter overview</p>
+
+                    <p>From idea to start-up to real caf&eacute; business.</p>
+
+                    <p>This chapter builds the foundation: what a start-up actually is, how entrepreneurship works, and
+                        why every caf&eacute; needs a solid business plan. All examples and videos are chosen to help
+                        you think like a founder, not just a caf&eacute; owner.</p>
+                </div>
+
+                <div class="flex-1">
+                    <div
+                        class="rounded-3xl bg-gradient-to-br from-amber-500 via-orange-400 to-pink-400 p-10 text-slate-950">
+                        <p class="text-sm tracking-[0.18em] uppercase text-slate-900/80 mb-6">In this chapter you will:
+                        </p>
+
+                        <ul class="space-y-4">
+                            <li>&bull; Understand start-up and entrepreneurship basics.</li>
+                            <li>&bull; Connect theory directly to caf&eacute; businesses.</li>
+                            <li>&bull; Learn what goes inside a business plan.</li>
+                            <li>&bull; See how brands like Starbucks or CCD started small.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- What is a Start-up? -->
+
+        <article class="reveal content-card" id="startup">
+            <div class="flex flex-col lg:flex-row gap-16 items-start">
+                <div class="flex-1 space-y-8">
+                    <h3>What is a Start-up?</h3>
+
+                    <p><strong>A start-up is a newly established business or project created by entrepreneurs to
+                            develop, validate, and scale an innovative idea&mdash;commonly aiming for rapid growth and
+                            market disruption. Entrepreneurship is the process of launching and growing businesses by
+                            blending innovation, expertise, and risk-taking to address market needs and create
+                            value.</strong></p>
+
+                    <ul class="list-disc pl-8 space-y-5">
+                        <li><strong>A start-up is typically founded with a small team and limited resources to bring a
+                                unique product, service, or business model to market.</strong></li>
+                        <li><strong>It emphasizes innovation, potential for rapid expansion, and solving real problems
+                                through new approaches.</strong></li>
+                        <li><strong>Start-ups are generally distinguished by their ambition to create or disrupt
+                                markets, not just serve existing ones.</strong></li>
+                    </ul>
+                </div>
+
+                <div class="flex-1 space-y-10">
+                    <div class="media-wrapper"><img alt="What is a start-up?"
+                            src="/s/articles/69312079402e5d4cd902c62d/images/image-20251204111759-2.png" /></div>
+
+                    <div class="video-container">
+                        <div class="video-wrapper"><iframe class="yt-standard"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen="" loading="lazy"
+                                src="https://www.youtube.com/embed/HqMro7ZCfXk?rel=0"></iframe></div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <!-- Standalone image -->
+
+        <section class="reveal max-w-4xl mx-auto">
+            <div class="content-card !p-0 overflow-hidden">
+                <div class="media-wrapper"><img alt="Start-up concept visual"
+                        src="/s/articles/69312079402e5d4cd902c62d/images/Airbrush-IMAGE-ENHANCER-1764849235736-1764849235736.png" />
+                </div>
+            </div>
+        </section>
+        <!-- Defining Entrepreneurship – VIDEO BELOW CARD -->
+
+        <article class="reveal content-card" id="entrepreneurship">
+            <div class="flex flex-col lg:flex-row-reverse gap-16 items-start">
+                <div class="flex-1 space-y-8">
+                    <h3>Defining Entrepreneurship</h3>
+
+                    <ul class="list-disc pl-8 space-y-5">
+                        <li><strong>Entrepreneurship involves identifying opportunities, designing, launching, and
+                                managing new ventures.</strong></li>
+                        <li><strong>Entrepreneurs assume financial risks in pursuit of innovation and social, as well as
+                                financial, impact.</strong></li>
+                        <li><strong>It covers all new business creation&mdash;from solo self-employment to scalable
+                                enterprises&mdash;with the entrepreneur acting as the key driver.</strong></li>
+                    </ul>
+                </div>
+
+                <div class="flex-1 space-y-10">
+                    <div class="media-wrapper"><img alt="Defining entrepreneurship"
+                            src="/s/articles/69312079402e5d4cd902c62d/images/image-20251204111759-3.png" /></div>
+                </div>
+            </div>
+        </article>
+        <!-- STANDALONE VIDEO – SAME WIDTH AS CONTENT CARDS -->
+
+        <section class="reveal standalone-video">
+            <div class="flex gap-8 items-stretch"><!-- VIDEO 1 – 70% -->
+                <div class="w-[70%]">
+                    <div class="video-wrapper !h-[310px] md:!h-[410px] lg:!h-[470px] !pb-0"><iframe class="yt-standard"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen="" loading="lazy"
+                            src="https://www.youtube.com/embed/Atp3o8hEa5g?rel=0"></iframe></div>
+                </div>
+                <!-- VIDEO 2 – 30% -->
+
+                <div class="w-[30%]">
+                    <div class="video-wrapper !h-[310px] md:!h-[410px] lg:!h-[470px] !pb-0"><iframe class="yt-standard"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen="" loading="lazy"
+                            src="https://www.youtube.com/embed/uQoP5lDAcCY?rel=0"></iframe></div>
+                </div>
+            </div>
+        </section>
+
+        <article class="reveal content-card" id="business-plan"><!-- ROW 1: TEXT + IMAGE -->
+            <div class="flex flex-col lg:flex-row gap-16 items-start"><!-- TEXT -->
+                <div class="flex-1 space-y-8">
+                    <h3>Purpose of a Business Plan</h3>
+
+                    <ul class="list-disc pl-8 space-y-5">
+                        <li><strong>A business plan acts as a roadmap detailing company objectives, strategies, and how
+                                goals will be achieved.</strong></li>
+                        <li><strong>Internally, it guides founders in the development and control of the
+                                business.</strong></li>
+                        <li><strong>Externally, it communicates vision to investors, partners, and recruits.</strong>
+                        </li>
+                    </ul>
+
+                    <p><strong>This framework applies whether the idea is a cafe or any other venture.</strong></p>
+                </div>
+                <!-- IMAGE -->
+
+                <div class="flex-1">
+                    <div class="media-wrapper"><img alt="Purpose of a business plan"
+                            src="/s/articles/69312079402e5d4cd902c62d/images/image-20251204111759-4.png" /></div>
+                </div>
+            </div>
+            <!-- ROW 2: FULL-WIDTH VIDEO -->
+
+            <div class="video-container mt-14">
+                <div class="video-wrapper"><iframe class="yt-standard"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen="" loading="lazy"
+                        src="https://www.youtube.com/embed/KjIZp0KO2FA?rel=0"></iframe></div>
+            </div>
+        </article>
+        <!-- Entrepreneurship Applied to Cafes – RESPONSIVE -->
+
+        <article class="reveal content-card" id="cafes">
+            <div class="flex flex-col lg:flex-row-reverse gap-16 items-start">
+                <div class="flex-1 space-y-8">
+                    <h3>Entrepreneurship Applied to Cafes</h3>
+
+                    <ul class="list-disc pl-8 space-y-5">
+                        <li><strong>Entrepreneurs spot an opportunity, like rising demand for quality coffee
+                                experiences.</strong></li>
+                        <li><strong>They develop a unique concept or brand&mdash;this could mean creating a cafe with a
+                                cozy ambiance, a tech-driven experience, or specialty offerings that set it apart from
+                                established brands.</strong></li>
+                        <li><strong>Taking calculated risks, entrepreneurs build a team, secure resources, and develop
+                                efficient operations to win customers and adapt to trends.</strong></li>
+                    </ul>
+                </div>
+
+                <div class="w-full lg:w-1/2">
+                    <div class="video-container">
+                        <div class="video-wrapper"><iframe class="yt-standard"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen="" loading="lazy"
+                                src="https://www.youtube.com/embed/n0gC2_2CLuc?rel=0"></iframe></div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <!-- External video – SAME WIDTH AS CONTENT CARDS -->
+
+        <section class="reveal standalone-video">
+            <div class="video-container">
+                <div class="video-wrapper"><iframe class="yt-standard"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen="" loading="lazy"
+                        src="https://www.youtube.com/embed/xizWI0196-0?rel=0"></iframe></div>
+            </div>
+        </section>
+        <!-- Start-up Essentials for Cafes -->
+
+        <article class="reveal content-card" id="essentials">
+            <div class="flex flex-col lg:flex-row gap-16 items-start">
+                <div class="flex-1 space-y-8">
+                    <h3>Start-up Essentials for Cafes</h3>
+
+                    <ul class="list-disc pl-8 space-y-5">
+                        <li><strong>A new cafe is a start-up when it focuses on innovation (menu, service, tech) and
+                                aims for market growth, much like how Starbucks scaled from a single store to a global
+                                chain.</strong></li>
+                        <li><strong>The owner must research the market, identify a niche, and decide on a business
+                                structure that makes sense for their growth ambitions, such as starting with one shop or
+                                launching a scalable model.</strong></li>
+                    </ul>
+                </div>
+
+                <div class="flex-1 space-y-10">
+                    <div class="media-wrapper"><img alt="Start-up essentials for cafes"
+                            src="/s/articles/69312079402e5d4cd902c62d/images/image-20251204111759-5.png" /></div>
+                </div>
+            </div>
+        </article>
+        <!-- Business Plan for a Cafe -->
+
+        <article class="reveal content-card" id="cafe-plan">
+            <div class="flex flex-col lg:flex-row-reverse gap-16 items-start">
+                <div class="flex-1 space-y-8">
+                    <h3>Business Plan for a Cafe</h3>
+
+                    <p><strong>A business plan gives structure to the entrepreneur&rsquo;s vision and is vital for
+                            attracting investors or partners. Key sections include:</strong></p>
+
+                    <ul class="list-disc pl-8 space-y-5">
+                        <li><strong>Executive summary (concept, goals)</strong></li>
+                        <li><strong>Market analysis (competition, customer target)</strong></li>
+                        <li><strong>Menu and pricing strategy</strong></li>
+                        <li><strong>Funding plan and financial projections</strong></li>
+                        <li><strong>Marketing and operations plans.</strong></li>
+                        <li><strong>Plans for growing or franchising if success allows</strong></li>
+                    </ul>
+                </div>
+
+                <div class="flex-1 space-y-10">
+                    <div class="media-wrapper"><img alt="Business plan for a cafe"
+                            src="/s/articles/69312079402e5d4cd902c62d/images/image-20251204111759-6.png" /></div>
+                </div>
+            </div>
+        </article>
+        <!-- Important Steps -->
+
+        <article class="reveal content-card" id="steps">
+            <div class="space-y-10">
+                <h3 class="text-4xl font-extrabold text-[#1e40af] text-center">Important Steps to Build Your Coffee
+                    Business ☕</h3>
+
+                <ul class="space-y-6 mt-8">
+                    <li class="flex gap-5 items-start"><span class="text-3xl">🎯</span>
+
+                        <p class="text-lg"><strong>Define your unique concept and brand identity</strong> &mdash; what
+                            makes your caf&eacute; memorable, from ambience to experience.</p>
+                    </li>
+                    <li class="flex gap-5 items-start"><span class="text-3xl">📍</span>
+                        <p class="text-lg"><strong>Choose a strategic location</strong> with high footfall and
+                            visibility to attract walk-in customers.</p>
+                    </li>
+                    <li class="flex gap-5 items-start"><span class="text-3xl">💰</span>
+                        <p class="text-lg"><strong>Plan your finances carefully</strong> &mdash; including equipment,
+                            licenses, rent, interiors, and staffing costs.</p>
+                    </li>
+                    <li class="flex gap-5 items-start"><span class="text-3xl">🌱</span>
+                        <p class="text-lg"><strong>Partner with reliable suppliers</strong> for quality coffee beans,
+                            milk, and ingredients to ensure consistency.</p>
+                    </li>
+                    <li class="flex gap-5 items-start"><span class="text-3xl">🤝</span>
+                        <p class="text-lg"><strong>Deliver exceptional customer service</strong> to build loyalty,
+                            trust, and powerful word-of-mouth marketing.</p>
+                    </li>
+                    <li class="flex gap-5 items-start"><span class="text-3xl">📲</span>
+                        <p class="text-lg"><strong>Leverage technology and digital marketing</strong> &mdash; social
+                            media, delivery apps, and loyalty programs.</p>
+                    </li>
+                </ul>
+
+                <div class="mt-10 p-6 rounded-2xl bg-[#f8fafc] border-l-8 border-[#2563eb] shadow-inner">
+                    <p class="text-xl font-semibold text-gray-700 leading-relaxed">Every successful coffee brand &mdash;
+                        from <strong>Starbucks</strong> to <strong>Caf&eacute; Coffee Day</strong> &mdash; began with a
+                        clear entrepreneurial vision, strong planning, and the courage to stand out in a competitive
+                        market.</p>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer class="bg-amber-950/98 backdrop-blur-xl border-t-4 border-amber-700 py-14">
+    <div class="max-w-6xl mx-auto px-6 text-amber-100 text-center">&copy; <span id="year">2026</span> SBPL &mdash; Built
+        with love &amp; coffee</div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    document.querySelectorAll("[data-scroll]").forEach(c => {
+        c.onclick = () => document.querySelector(c.dataset.scroll).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    window.onscroll = () => {
+        const scrolled = document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        document.getElementById("progress-bar").style.transform = `scaleY(${scrolled})`;
+
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById("backToTopBtn").style.display = "flex";
+        } else {
+            document.getElementById("backToTopBtn").style.display = "none";
+        }
+    };
+
+    document.getElementById('backToTopBtn').onclick = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('gustoraFullscreenBtn').onclick = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.() || document.documentElement.webkitRequestFullscreen?.() || document.documentElement.msRequestFullscreen?.();
+        } else {
+            document.exitFullscreen?.() || document.webkitExitFullscreen?.() || document.msExitFullscreen?.();
+        }
+    };
+</script><!-- LIGHTBOX & IFRAME FIX SCRIPT -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // 1. Lightbox for Images
+        const style = document.createElement('style');
+        style.innerHTML = `
+        .zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; max-width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.92); z-index: 9999999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            cursor: zoom-out;
+            backdrop-filter: blur(8px);
+        }
+        .zoom-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .zoom-img {
+            max-width: 95vw; max-height: 95vh;
+            border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            object-fit: contain;
+        }
+        .zoom-overlay.active .zoom-img {
+            transform: scale(1);
+        }
+        img:not(#gustoraFullscreenBtn img):not(#notesToggle img) { cursor: zoom-in; }
+    `;
+        document.head.appendChild(style);
+
+        const overlay = document.createElement('div');
+        overlay.className = 'zoom-overlay';
+        overlay.innerHTML = `<img class="zoom-img" src="" alt="Fullscreen Image">`;
+        document.body.appendChild(overlay);
+
+        const zoomImg = overlay.querySelector('.zoom-img');
+
+        document.querySelectorAll('img:not(#gustoraFullscreenBtn img):not(#notesToggle img)').forEach(img => {
+            // Prevent click events on buttons that contain images
+            if (!img.closest('button') && !img.closest('.flip-card')) {
+                img.style.cursor = 'zoom-in';
+                img.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    zoomImg.src = img.src;
+                    overlay.classList.add('active');
+                });
+            }
+        });
+
+        overlay.addEventListener('click', () => {
+            overlay.classList.remove('active');
+        });
+
+        // 2. Force iframe centering fixes dynamically (Backup for CSS)
+        document.querySelectorAll('.video-wrapper iframe').forEach(iframe => {
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            iframe.style.position = 'absolute';
+            iframe.style.top = '0';
+            iframe.style.left = '0';
+            iframe.style.right = '0';
+            iframe.style.bottom = '0';
+            iframe.style.margin = 'auto';
+        });
+        document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+            wrapper.style.margin = '0 auto';
+            wrapper.style.display = 'block';
+        });
+    });
+</script>
