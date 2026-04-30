@@ -181,7 +181,7 @@
         border-radius: 2.2rem;
         background: rgba(255, 251, 240, 0.98);
         backdrop-filter: blur(18px);
-        padding: 3.5rem;
+        padding: 2rem;
         overflow: visible;
         box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
         margin: 1rem auto;
@@ -378,14 +378,43 @@
         filter: hue-rotate(240deg) saturate(1.2);
     }
 
+    .segment-grid {
+        align-items: stretch;
+    }
+
+    .segment-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        height: 100%;
+        padding: 2.5rem;
+    }
+
+    .segment-card h3 {
+        margin: 0;
+        line-height: 1.2 !important;
+        min-height: 4.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-wrap: balance;
+    }
+
+    .segment-card p {
+        margin: 0;
+        flex: 1;
+    }
+
     /* SEGMENT CARD IMAGE – LANDSCAPE PRESERVED */
     .segment-img {
+        display: block;
         width: 100%;
         height: auto;
         aspect-ratio: 3 / 2;
         object-fit: cover;
+        flex-shrink: 0;
         border-radius: 2rem;
-        margin-bottom: 1.5rem;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
@@ -630,51 +659,51 @@
         <section class="reveal content-card">
             <h2 class="mb-12 text-center">Common Caf&eacute; Customer Segments</h2>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 segment-grid">
                 <div
-                    class="bg-amber-50 rounded-3xl p-10 shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
+                    class="segment-card bg-amber-50 rounded-3xl shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
                     <img alt="Students" class="segment-img"
                         src="/s/articles/6943e84fc678f177f854697c/images/Study Buddies_ Coffee Shop Homework Vibes.jpg" />
-                    <h3 class="text-2xl text-amber-900 mb-4">Students</h3>
+                    <h3 class="text-2xl text-amber-900">Students</h3>
 
                     <p>Affordable prices, free Wi-Fi, lots of plugs, comfy seating for long study sessions, and
                         late-night hours.</p>
                 </div>
 
                 <div
-                    class="bg-amber-50 rounded-3xl p-10 shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
+                    class="segment-card bg-amber-50 rounded-3xl shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
                     <img alt="Office Workers &amp; Professionals" class="segment-img"
                         src="/s/articles/6943e84fc678f177f854697c/images/Advisor meeting 2.jpg" />
-                    <h3 class="text-2xl text-amber-900 mb-4">Office Workers &amp; Professionals</h3>
+                    <h3 class="text-2xl text-amber-900">Office Workers &amp; Professionals</h3>
 
                     <p>Fast service in the morning, quality coffee, quiet corners for calls or focused work, grab-and-go
                         options.</p>
                 </div>
 
                 <div
-                    class="bg-amber-50 rounded-3xl p-10 shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
+                    class="segment-card bg-amber-50 rounded-3xl shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
                     <img alt="Families" class="segment-img"
                         src="/s/articles/6943e84fc678f177f854697c/images/download (12).jpg" />
-                    <h3 class="text-2xl text-amber-900 mb-4">Families</h3>
+                    <h3 class="text-2xl text-amber-900">Families</h3>
 
                     <p>Kid-friendly menu, high chairs, space for strollers, relaxed vibe, weekend brunch specials.</p>
                 </div>
 
                 <div
-                    class="bg-amber-50 rounded-3xl p-10 shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
+                    class="segment-card bg-amber-50 rounded-3xl shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
                     <img alt="Young Adults &amp; Social Groups" class="segment-img"
                         src="/s/articles/6943e84fc678f177f854697c/images/download (13).jpg" />
-                    <h3 class="text-2xl text-amber-900 mb-4">Young Adults &amp; Social Groups</h3>
+                    <h3 class="text-2xl text-amber-900">Young Adults &amp; Social Groups</h3>
 
                     <p>Instagrammable drinks &amp; d&eacute;cor, specialty lattes, aesthetic interior, evening events,
                         shareable plates.</p>
                 </div>
 
                 <div
-                    class="bg-amber-50 rounded-3xl p-10 shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
+                    class="segment-card bg-amber-50 rounded-3xl shadow-xl border-4 border-amber-200 text-center hover:scale-105 transition">
                     <img alt="Health-Conscious Customers" class="segment-img"
                         src="/s/articles/6943e84fc678f177f854697c/images/High-Tech Restaurants Slideshow - Daily Meal.jpg" />
-                    <h3 class="text-2xl text-amber-900 mb-4">Health-Conscious Customers</h3>
+                    <h3 class="text-2xl text-amber-900">Health-Conscious Customers</h3>
 
                     <p>Plant-based milks, vegan pastries, gluten-free, low-sugar, organic beans, superfood add-ons.</p>
                 </div>

@@ -184,7 +184,7 @@
         border-radius: 2.2rem;
         background: rgba(255, 251, 240, 0.98);
         backdrop-filter: blur(18px);
-        padding: 3.5rem;
+        padding: 2rem;
         overflow: visible;
         box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
         margin: 1rem auto;
@@ -294,6 +294,46 @@
 
     strong {
         font-weight: 500 !important;
+    }
+
+    .activity-panel {
+        padding: clamp(1rem, 2.2vw, 1.75rem) !important;
+    }
+
+    .activity-form-list li {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+    }
+
+    .activity-form-list input {
+        width: min(100%, 18rem) !important;
+        max-width: 100%;
+    }
+
+    .activity-actions {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2.5rem;
+    }
+
+    .activity-btn {
+        min-width: 10rem;
+        padding: 0.9rem 1.75rem !important;
+        font-size: clamp(1rem, 2vw, 1.25rem) !important;
+        line-height: 1.25;
+    }
+
+    .activity-result-box {
+        padding: clamp(1.25rem, 3vw, 2.5rem) !important;
+    }
+
+    #magicNumber {
+        font-size: clamp(2.75rem, 9vw, 4.5rem) !important;
+        line-height: 1;
     }
 
     /* AUDIO CONTAINER – UNTOUCHED */
@@ -431,6 +471,25 @@
         }
         .media-wrapper {
             border-radius: 0.8rem;
+        }
+        .activity-panel {
+            padding: 1rem !important;
+        }
+        .activity-form-grid,
+        .activity-result-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+        }
+        .activity-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .activity-btn {
+            width: 100%;
+            min-width: 0;
+        }
+        .activity-form-list input {
+            width: 100% !important;
         }
     }
 
@@ -645,7 +704,7 @@
 
                 <p class="text-2xl max-w-3xl mx-auto">Build Your Own Caf&eacute; Cost &amp; Revenue Model</p>
 
-                <div class="max-w-4xl mx-auto bg-white/95 rounded-3xl p-10 shadow-2xl border-4 border-amber-600">
+                <div class="activity-panel max-w-4xl mx-auto bg-white/95 rounded-3xl shadow-2xl border-4 border-amber-600">
                     <p class="mb-8 text-amber-800">Fill in realistic numbers for your dream caf&eacute; (monthly basis)
                     </p>
                     <!-- === NEW FORMULA EXPLANATION BOX === -->
@@ -688,11 +747,11 @@
                         </div>
                     </div>
 
-                    <div class="grid md:grid-cols-2 gap-10 text-left"><!-- MONEY OUT (Fixed + Variable per customer) -->
+                    <div class="activity-form-grid grid md:grid-cols-2 gap-10 text-left"><!-- MONEY OUT (Fixed + Variable per customer) -->
                         <div class="space-y-6">
                             <h3 class="text-2xl text-amber-700">Money Out</h3>
 
-                            <ul class="space-y-4">
+                            <ul class="activity-form-list space-y-4">
                                 <li>Rent: <input
                                         class="w-40 px-4 py-2 border border-amber-400 rounded-lg focus:outline-none focus:ring-4 focus:ring-amber-300"
                                         fdprocessedid="wn9qbj" id="rent" placeholder="50000" type="number" /></li>
@@ -714,7 +773,7 @@
                         <div class="space-y-6">
                             <h3 class="text-2xl text-amber-700">Money In</h3>
 
-                            <ul class="space-y-4">
+                            <ul class="activity-form-list space-y-4">
                                 <li>Avg bill per customer: <input
                                         class="w-40 px-4 py-2 border border-amber-400 rounded-lg focus:outline-none focus:ring-4 focus:ring-amber-300"
                                         fdprocessedid="up608" id="avgBill" placeholder="180" type="number" /></li>
@@ -727,18 +786,18 @@
                     </div>
                     <!-- Buttons -->
 
-                    <div class="flex justify-center gap-6 mt-10"><button
-                            class="px-10 py-4 bg-amber-600 hover:bg-amber-700 text-white text-xl rounded-xl shadow-lg transform hover:scale-105 transition"
+                    <div class="activity-actions flex justify-center gap-6 mt-10"><button
+                            class="activity-btn px-10 py-4 bg-amber-600 hover:bg-amber-700 text-white text-xl rounded-xl shadow-lg transform hover:scale-105 transition"
                             fdprocessedid="yu5h2u" id="calculateBtn">Calculate</button><button
-                            class="px-10 py-4 bg-gray-600 hover:bg-gray-700 text-white text-xl rounded-xl shadow-lg transform hover:scale-105 transition"
+                            class="activity-btn px-10 py-4 bg-gray-600 hover:bg-gray-700 text-white text-xl rounded-xl shadow-lg transform hover:scale-105 transition"
                             fdprocessedid="k2vcq" onclick="resetForm()">Reset</button></div>
                     <!-- Result Box -->
 
-                    <div class="mt-12 p-10 bg-amber-900/95 rounded-3xl text-amber-50 opacity-0 transition-opacity duration-700"
+                    <div class="activity-result-box mt-12 p-10 bg-amber-900/95 rounded-3xl text-amber-50 opacity-0 transition-opacity duration-700"
                         id="resultBox" style="opacity: 1;">
                         <p class="text-2xl text-center mb-4">Your Caf&eacute; Magic Numbers</p>
 
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                        <div class="activity-result-grid grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
                             <div>
                                 <p class="opacity-90">Break-even (monthly)</p>
 

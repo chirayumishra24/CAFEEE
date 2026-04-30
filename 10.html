@@ -412,6 +412,36 @@
         .suppliers-img.first {
             height: auto;
         }
+        .sketchfab-card {
+            padding: 1.25rem 1rem;
+            border-radius: 1.25rem;
+        }
+        .sketchfab-card::before {
+            border-radius: 1.25rem;
+        }
+        .sketchfab-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+        }
+        .sketchfab-controls button,
+        .sim-cta-btn,
+        .next-level {
+            width: 100%;
+            max-width: 100%;
+        }
+        .sketchfab-fullscreen-btn {
+            width: 40px;
+            height: 40px;
+            top: 8px;
+            right: 8px;
+        }
+        .sketchfab-fullscreen-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+        .sim-level {
+            padding: 1.25rem;
+        }
     }
 
     /* SKETCHFAB SECTIONS */
@@ -451,12 +481,12 @@
     }
 
     .sketchfab-controls button {
-        padding: 12px 24px;
+        padding: 0.875rem 1.5rem;
         background: var(--brand-gold);
         color: white;
         border: none;
         border-radius: 999px;
-        font-size: 18px;
+        font-size: clamp(1rem, 2vw, 1.125rem);
         cursor: pointer;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         transition: all 0.3s;
@@ -469,22 +499,29 @@
 
     .sketchfab-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: 1.5rem;
+        width: 100%;
     }
 
     .sketchfab-wrapper {
         position: relative;
         aspect-ratio: 16 / 9;
+        width: 100%;
         border-radius: 1.6rem;
         overflow: hidden;
+        background: #000;
         box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
     }
 
     .sketchfab-wrapper iframe {
+        display: block;
         width: 100%;
         height: 100%;
-        border: none;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
     }
 
     .sketchfab-fullscreen-btn {
@@ -543,6 +580,12 @@
         color: white;
         border-radius: 999px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .sim-cta-btn {
+        padding: 0.9rem 1.75rem !important;
+        font-size: clamp(1rem, 2.2vw, 1.6rem) !important;
+        line-height: 1.2;
     }
 
     .video-container {
@@ -903,7 +946,7 @@
 
                 <p class="text-xl max-w-4xl mx-auto">Click through the phases to set up your operations. Complete all
                     levels to launch your dream cafe!</p>
-                <button class="hover:scale-110 transition" fdprocessedid="jj8ldc" id="startSimBtn">Start
+                <button class="sim-cta-btn hover:scale-110 transition" fdprocessedid="jj8ldc" id="startSimBtn">Start
                     Simulator</button>
 
                 <div class="hidden space-y-16 mt-12" id="simulator">
@@ -913,7 +956,7 @@
                         <p class="text-xl mb-8">Choose an efficient layout to keep things running smoothly!</p>
                         <img alt="Assembly Line Kitchen Layout" class="sim-image"
                             src="https://cdn.prod.website-files.com/61ae0993f3dd9207a5c3a932/63a1da5215c30e355c28d03c_Assembly%20line.jpg" /><button
-                            class="next-level mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
+                            class="next-level sim-cta-btn mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
                             data-next="2">Next &rarr;</button>
                     </div>
 
@@ -923,7 +966,7 @@
                         <p class="text-xl mb-8">Find reliable partners for fresh ingredients!</p>
                         <img alt="Coffee Supplier Delivery" class="sim-image"
                             src="https://www.specialtyjava.com/mm5/graphics/00000002/1/ChatGPT%20Image%20Aug%2019,%202025,%2005_41_53%20AM.jpg" /><button
-                            class="next-level mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
+                            class="next-level sim-cta-btn mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
                             data-next="3">Next &rarr;</button>
                     </div>
 
@@ -933,7 +976,7 @@
                         <p class="text-xl mb-8">Choose modern software for smooth transactions!</p>
                         <img alt="Cafe POS Tablet" class="sim-image"
                             src="https://getquantic.com/wp-content/uploads/2024/07/ipad-with-reader.webp" /><button
-                            class="next-level mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
+                            class="next-level sim-cta-btn mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
                             data-next="4">Next &rarr;</button>
                     </div>
 
@@ -943,7 +986,7 @@
                         <p class="text-xl mb-8">Prepare your staff for excellent service!</p>
                         <img alt="Cafe Staff Training" class="sim-image"
                             src="https://miro.medium.com/v2/resize:fit:1400/0*dvrLXVJ3ZtPjkbw0.jpg" /><button
-                            class="next-level mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
+                            class="next-level sim-cta-btn mt-8 px-12 py-4 bg-amber-600 hover:bg-amber-700 text-white text-2xl rounded-full"
                             data-next="complete">Launch Cafe!</button>
                     </div>
 

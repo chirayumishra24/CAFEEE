@@ -181,7 +181,7 @@
         border-radius: 2.2rem;
         background: rgba(255, 251, 240, 0.98);
         backdrop-filter: blur(18px);
-        padding: 3.5rem;
+        padding: 2rem;
         overflow: visible;
         box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
         margin: 1rem auto;
@@ -319,6 +319,28 @@
         margin: 0 auto;
     }
 
+    .activity-panel {
+        padding: clamp(1rem, 2.2vw, 1.75rem) !important;
+    }
+
+    .activity-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+    }
+
+    .activity-cards-grid .activity-card {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .activity-btn {
+        padding: 0.9rem 1.75rem !important;
+        font-size: clamp(1rem, 2vw, 1.35rem) !important;
+        line-height: 1.25;
+    }
+
     /* AUDIO CONTAINER – UNTOUCHED */
     .audio-container {
         position: relative;
@@ -454,6 +476,31 @@
         }
         .media-wrapper {
             border-radius: 0.8rem;
+        }
+        .activity-panel {
+            padding: 1rem !important;
+        }
+        .activity-cards-grid {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+            gap: 0.75rem !important;
+        }
+        .activity-card {
+            padding: 1.25rem 0.85rem !important;
+            border-radius: 1.25rem !important;
+        }
+        .activity-input {
+            width: 100% !important;
+            padding: 10px 12px !important;
+            font-size: 16px !important;
+        }
+        .activity-btn {
+            width: 100%;
+            max-width: 18rem;
+            padding: 0.9rem 1.25rem !important;
+            font-size: 1rem !important;
+        }
+        #finalScore {
+            font-size: clamp(3rem, 18vw, 5rem) !important;
         }
     }
 
@@ -642,8 +689,8 @@
                 <p class="text-2xl max-w-5xl mx-auto">Set your price for each item. Can you beat a real caf&eacute;
                     owner&rsquo;s pricing strategy?</p>
 
-                <div class="max-w-6xl mx-auto bg-white/95 rounded-3xl p-12 shadow-2xl border-4 border-amber-600">
-                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuItems">
+                <div class="activity-panel max-w-6xl mx-auto bg-white/95 rounded-3xl shadow-2xl border-4 border-amber-600">
+                    <div class="activity-cards-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuItems">
                         <div
                             class="activity-card bg-amber-100 rounded-3xl shadow-2xl text-center transform hover:scale-105 transition">
                             <p class="text-3xl text-amber-900 mb-4">Cappuccino</p>
@@ -737,7 +784,7 @@
                     </div>
 
                     <div class="mt-12"><button
-                            class="px-16 py-6 bg-gray-800 hover:bg-gray-900 text-white text-2xl rounded-xl shadow-2xl"
+                            class="activity-btn px-16 py-6 bg-gray-800 hover:bg-gray-900 text-white text-2xl rounded-xl shadow-2xl"
                             onclick="resetActivity()">Play Again</button></div>
                 </div>
             </div>
